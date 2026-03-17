@@ -1,0 +1,20 @@
+-- ─────────────────────────────────────────────────────────────────────────────
+-- Product Seed Data - 15 Products across multiple categories
+-- ─────────────────────────────────────────────────────────────────────────────
+
+INSERT INTO products (name, description, price, quantity, sku, created_at, updated_at) VALUES
+                                                                                           ('Apple iPhone 15 Pro',        'Apple iPhone 15 Pro 256GB Black Titanium, A17 Pro chip, 48MP camera',         129999.00, 50,  'APL-IP15PRO-256-BLK',  NOW(), NOW()),
+                                                                                           ('Samsung Galaxy S24 Ultra',   'Samsung Galaxy S24 Ultra 512GB Titanium Gray, Snapdragon 8 Gen 3, S Pen',     124999.00, 40,  'SAM-S24ULT-512-GRY',   NOW(), NOW()),
+                                                                                           ('Apple MacBook Pro 14',       'Apple MacBook Pro 14-inch M3 Pro chip, 18GB RAM, 512GB SSD, Space Black',     249999.00, 20,  'APL-MBP14-M3P-512-BLK',NOW(), NOW()),
+                                                                                           ('Dell XPS 15',                'Dell XPS 15 Intel Core i9, 32GB RAM, 1TB SSD, OLED Touch Display',           189999.00, 15,  'DEL-XPS15-I9-1TB',     NOW(), NOW()),
+                                                                                           ('Sony WH-1000XM5',            'Sony WH-1000XM5 Wireless Noise Cancelling Headphones, 30hr battery, Black',   29999.00, 100, 'SNY-WH1000XM5-BLK',    NOW(), NOW()),
+                                                                                           ('Apple iPad Pro 12.9',        'Apple iPad Pro 12.9-inch M2 chip, 256GB WiFi, Space Gray',                    109999.00, 30,  'APL-IPDPRO-12-256-GRY',NOW(), NOW()),
+                                                                                           ('Samsung 65" QLED 4K TV',     'Samsung 65 inch QLED 4K Smart TV, Quantum HDR, Dolby Atmos, 2024 Model',     149999.00, 10,  'SAM-TV65-QLED-4K',     NOW(), NOW()),
+                                                                                           ('Nike Air Max 270',           'Nike Air Max 270 Running Shoes, Black/White, Size UK 9, Breathable mesh',       8999.00, 200, 'NKE-AM270-BLK-UK9',    NOW(), NOW()),
+                                                                                           ('Dyson V15 Detect',           'Dyson V15 Detect Cordless Vacuum Cleaner, Laser dust detection, 60min runtime',59999.00, 25,  'DYS-V15-DET-GLD',      NOW(), NOW()),
+                                                                                           ('LG 27" 4K Monitor',          'LG 27UK850-W 27 inch 4K UHD IPS Monitor, USB-C, HDR400, sRGB 99%',           45999.00, 35,  'LG-MON27-4K-UHD',      NOW(), NOW()),
+                                                                                           ('Logitech MX Master 3S',      'Logitech MX Master 3S Wireless Mouse, 8K DPI, Quiet clicks, Graphite',         9999.00, 150, 'LGT-MXMS3-GRP',        NOW(), NOW()),
+                                                                                           ('Canon EOS R6 Mark II',       'Canon EOS R6 Mark II Mirrorless Camera Body, 40fps, 4K 60p video',           249999.00, 8,   'CAN-EOSR6MK2-BDY',     NOW(), NOW()),
+                                                                                           ('Kindle Paperwhite 11th Gen', 'Kindle Paperwhite 11th Gen 8GB, 6.8 inch display, 300ppi, Waterproof, Black',  13999.00, 80,  'AMZ-KPW-11-8GB-BLK',   NOW(), NOW()),
+                                                                                           ('Fitbit Charge 6',            'Fitbit Charge 6 Fitness Tracker, Built-in GPS, Heart Rate, Obsidian/Black',    14999.00, 60,  'FTB-CHG6-OBS-BLK',     NOW(), NOW()),
+                                                                                           ('GoPro Hero 12 Black',        'GoPro Hero 12 Black Action Camera, 5.3K60, HyperSmooth 6.0, Waterproof',      44999.00, 45,  'GPR-H12-BLK',           NOW(), NOW());
