@@ -1,0 +1,266 @@
+package com.aptota.orderservice.service.impl;
+
+import com.aptota.orderservice.client.ProductServiceClient;
+import com.aptota.orderservice.client.UserServiceClient;
+import com.aptota.orderservice.dto.request.OrderItemRequest;
+import com.aptota.orderservice.dto.request.OrderRequest;
+import com.aptota.orderservice.dto.response.*;
+import com.aptota.orderservice.entity.Order;
+import com.aptota.orderservice.entity.OrderItem;
+import com.aptota.orderservice.enums.OrderStatus;
+import com.aptota.orderservice.exception.InsufficientStockException;
+import com.aptota.orderservice.exception.OrderNotFoundException;
+import com.aptota.orderservice.repository.OrderRepository;
+import com.aptota.orderservice.service.OrderService;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
+import java.util.Random;
+import java.util.stream.Collectors;
+
+@Service
+@RequiredArgsConstructor
+@Slf4j
+@Transactional
+public class OrderServiceImpl implements OrderService {
+
+    private final OrderRepository orderRepository;
+    private final ProductServiceClient productServiceClient;
+    private final UserServiceClient userServiceClient;
+
+    @Override
+    public OrderResponse createOrder(OrderRequest request) {
+        log.info("Creating order for user id: {}", request.getUserId());
+
+        // Validate user exists
+        UserResponse user = userServiceClient.getUserById(request.getUserId());
+        if (user == null) {
+            throw new RuntimeException("User not found with id: " + request.getUserId());
+        }
+
+        // Build order items and calculate total
+        List<OrderItem> orderItems = buildOrderItems(request.getOrderItems());
+        BigDecimal totalAmount = orderItems.stream()
+                .map(OrderItem::getTotalPrice)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        // Create order
+        Order order = Order.builder()
+                .orderNumber(generateOrderNumber())
+                .userId(request.getUserId())
+                .status(OrderStatus.PENDING)
+                .totalAmount(totalAmount)
+                .shippingAddress(request.getShippingAddress())
+                .paymentMethod(request.getPaymentMethod())
+                .notes(request.getNotes())
+                .orderItems(orderItems)
+                .build();
+
+        // Link items to order
+        orderItems.forEach(item -> item.setOrder(order));
+
+        Order savedOrder = orderRepository.save(order);
+
+        // Reduce stock for each product
+        request.getOrderItems().forEach(item ->
+                productServiceClient.reduceStock(item.getProductId(), item.getQuantity()));
+
+        log.info("Order created successfully with order number: {}", savedOrder.getOrderNumber());
+        return mapToResponse(savedOrder, user);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public OrderResponse getOrderById(Long id) {
+        log.info("Fetching order with id: {}", id);
+        Order order = findOrderById(id);
+        UserResponse user = userServiceClient.getUserById(order.getUserId());
+        return mapToResponse(order, user);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public OrderResponse getOrderByOrderNumber(String orderNumber) {
+        log.info("Fetching order with order number: {}", orderNumber);
+        Order order = orderRepository.findByOrderNumber(orderNumber)
+                .orElseThrow(() -> new OrderNotFoundException(
+                        "Order not found with order number: " + orderNumber));
+        UserResponse user = userServiceClient.getUserById(order.getUserId());
+        return mapToResponse(order, user);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<OrderResponse> getAllOrders() {
+        log.info("Fetching all orders");
+        return orderRepository.findAll()
+                .stream()
+                .map(order -> mapToResponse(order,
+                        userServiceClient.getUserById(order.getUserId())))
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<OrderResponse> getOrdersByUserId(Long userId) {
+        log.info("Fetching orders for user id: {}", userId);
+        UserResponse user = userServiceClient.getUserById(userId);
+        return orderRepository.findRecentOrdersByUser(userId)
+                .stream()
+                .map(order -> mapToResponse(order, user))
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<OrderResponse> getOrdersByStatus(OrderStatus status) {
+        log.info("Fetching orders with status: {}", status);
+        return orderRepository.findByStatus(status)
+                .stream()
+                .map(order -> mapToResponse(order,
+                        userServiceClient.getUserById(order.getUserId())))
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<OrderResponse> getOrdersByUserIdAndStatus(Long userId, OrderStatus status) {
+        log.info("Fetching orders for user id: {} with status: {}", userId, status);
+        UserResponse user = userServiceClient.getUserById(userId);
+        return orderRepository.findByUserIdAndStatus(userId, status)
+                .stream()
+                .map(order -> mapToResponse(order, user))
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<OrderResponse> getOrdersBetweenDates(LocalDateTime startDate,
+                                                      LocalDateTime endDate) {
+        log.info("Fetching orders between {} and {}", startDate, endDate);
+        return orderRepository.findOrdersBetweenDates(startDate, endDate)
+                .stream()
+                .map(order -> mapToResponse(order,
+                        userServiceClient.getUserById(order.getUserId())))
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public OrderResponse updateOrderStatus(Long id, OrderStatus status) {
+        log.info("Updating order status to {} for order id: {}", status, id);
+        Order order = findOrderById(id);
+
+        if (order.getStatus() == OrderStatus.CANCELLED
+                || order.getStatus() == OrderStatus.DELIVERED) {
+            throw new RuntimeException("Cannot update status of a "
+                    + order.getStatus() + " order");
+        }
+
+        order.setStatus(status);
+        Order updatedOrder = orderRepository.save(order);
+        UserResponse user = userServiceClient.getUserById(order.getUserId());
+
+        log.info("Order status updated to {} for order id: {}", status, id);
+        return mapToResponse(updatedOrder, user);
+    }
+
+    @Override
+    public void cancelOrder(Long id) {
+        log.info("Cancelling order with id: {}", id);
+        Order order = findOrderById(id);
+
+        if (order.getStatus() == OrderStatus.SHIPPED
+                || order.getStatus() == OrderStatus.DELIVERED) {
+            throw new RuntimeException("Cannot cancel order that is already "
+                    + order.getStatus());
+        }
+
+        order.setStatus(OrderStatus.CANCELLED);
+        orderRepository.save(order);
+        log.info("Order cancelled successfully with id: {}", id);
+    }
+
+    // ─── Helper Methods ───────────────────────────────────────────────────────
+
+    private List<OrderItem> buildOrderItems(List<OrderItemRequest> itemRequests) {
+        return itemRequests.stream().map(itemRequest -> {
+            ProductResponse product = productServiceClient
+                    .getProductById(itemRequest.getProductId());
+
+            if (product == null) {
+                throw new RuntimeException("Product not found with id: "
+                        + itemRequest.getProductId());
+            }
+            if (!product.isInStock() || product.getQuantity() < itemRequest.getQuantity()) {
+                throw new InsufficientStockException(
+                        "Insufficient stock for product: " + product.getName()
+                        + ". Available: " + product.getQuantity()
+                        + ", Requested: " + itemRequest.getQuantity());
+            }
+
+            BigDecimal totalPrice = product.getPrice()
+                    .multiply(BigDecimal.valueOf(itemRequest.getQuantity()));
+
+            return OrderItem.builder()
+                    .productId(product.getId())
+                    .productName(product.getName())
+                    .productSku(product.getSku())
+                    .quantity(itemRequest.getQuantity())
+                    .unitPrice(product.getPrice())
+                    .totalPrice(totalPrice)
+                    .build();
+        }).collect(Collectors.toList());
+    }
+
+    private String generateOrderNumber() {
+        String timestamp = LocalDateTime.now()
+                .format(DateTimeFormatter.ofPattern("yyyyMMddHHmmss"));
+        int random = new Random().nextInt(9000) + 1000;
+        return "ORD-" + timestamp + "-" + random;
+    }
+
+    private Order findOrderById(Long id) {
+        return orderRepository.findById(id)
+                .orElseThrow(() -> new OrderNotFoundException(id));
+    }
+
+    // ─── Mapper Methods ───────────────────────────────────────────────────────
+
+    private OrderResponse mapToResponse(Order order, UserResponse user) {
+        return OrderResponse.builder()
+                .id(order.getId())
+                .orderNumber(order.getOrderNumber())
+                .userId(order.getUserId())
+                .userName(user != null ? user.getFirstName() + " " + user.getLastName() : "N/A")
+                .userEmail(user != null ? user.getEmail() : "N/A")
+                .status(order.getStatus())
+                .totalAmount(order.getTotalAmount())
+                .shippingAddress(order.getShippingAddress())
+                .paymentMethod(order.getPaymentMethod())
+                .notes(order.getNotes())
+                .orderItems(order.getOrderItems().stream()
+                        .map(this::mapItemToResponse)
+                        .collect(Collectors.toList()))
+                .createdAt(order.getCreatedAt())
+                .updatedAt(order.getUpdatedAt())
+                .build();
+    }
+
+    private OrderItemResponse mapItemToResponse(OrderItem item) {
+        return OrderItemResponse.builder()
+                .id(item.getId())
+                .productId(item.getProductId())
+                .productName(item.getProductName())
+                .productSku(item.getProductSku())
+                .quantity(item.getQuantity())
+                .unitPrice(item.getUnitPrice())
+                .totalPrice(item.getTotalPrice())
+                .build();
+    }
+}
