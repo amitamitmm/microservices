@@ -26,8 +26,17 @@ eureka:
     lease-renewal-interval-in-seconds: 10
     lease-expiration-duration-in-seconds: 30
 
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+
+  zipkin:
+    tracing:
+      endpoint: http://zipkin:9411/api/v2/spans
+
 logging:
   level:
     com.aptota: INFO
   pattern:
-    console: "%d{yyyy-MM-dd HH:mm:ss} %-5level [${spring.application.name}] [correlationId=%X{correlationId}] [%thread] [%logger{36}] - %msg%n"
+    console: "%d{yyyy-MM-dd HH:mm:ss} %-5level [${spring.application.name}] [traceId=%X{traceId} spanId=%X{spanId}] [%thread] [%logger{36}] - %msg%n"

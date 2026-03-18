@@ -113,6 +113,13 @@ management:
       show-details: always
     gateway:
       enabled: true
+  tracing:
+    sampling:
+      probability: 1.0
+
+  zipkin:
+    tracing:
+      endpoint: http://zipkin:9411/api/v2/spans
 
 logging:
   level:
@@ -121,4 +128,4 @@ logging:
     reactor.netty: INFO
     com.aptota: INFO
   pattern:
-    console: "%d{yyyy-MM-dd HH:mm:ss} %-5level [${spring.application.name}] [correlationId=%X{correlationId}] [%thread] [%logger{36}] - %msg%n"
+    console: "%d{yyyy-MM-dd HH:mm:ss} %-5level [${spring.application.name}] [traceId=%X{traceId} spanId=%X{spanId}] [%thread] [%logger{36}] - %msg%n"
