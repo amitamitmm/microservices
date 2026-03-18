@@ -2,6 +2,7 @@ package com.aptota.productservice.service;
 
 import com.aptota.productservice.dto.ProductRequest;
 import com.aptota.productservice.dto.ProductResponse;
+import com.aptota.productservice.dto.StockUpdateRequest;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -19,4 +20,6 @@ public interface ProductService {
     List<ProductResponse> searchByKeyword(String keyword);
     ProductResponse updateProduct(Long id, ProductRequest request);
     void deleteProduct(Long id);
+    // ProductService interface
+    void reduceStockBatch(List<StockUpdateRequest> requests);
 }

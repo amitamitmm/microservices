@@ -4,6 +4,7 @@ import com.aptota.orderservice.client.ProductServiceClient;
 import com.aptota.orderservice.client.UserServiceClient;
 import com.aptota.orderservice.dto.request.OrderItemRequest;
 import com.aptota.orderservice.dto.request.OrderRequest;
+import com.aptota.orderservice.dto.request.StockUpdateRequest;
 import com.aptota.orderservice.dto.response.*;
 import com.aptota.orderservice.entity.Order;
 import com.aptota.orderservice.entity.OrderItem;
@@ -36,19 +37,28 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public OrderResponse createOrder(OrderRequest request) {
-        log.info("Creating order for user id: {}", request.getUserId());
+        log.info("Creating order | userId: {}", request.getUserId());
 
         // Validate user exists
-        UserResponse user = userServiceClient.getUserById(request.getUserId());
+        UserResponse user = userServiceClient
+                .getUserById(request.getUserId());
         if (user == null) {
-            throw new RuntimeException("User not found with id: " + request.getUserId());
+            throw new RuntimeException(
+                    "User not found with id: " + request.getUserId());
         }
+        log.info("User validated | userId: {} | username: {}",
+                request.getUserId(), user.getUsername());
 
         // Build order items and calculate total
-        List<OrderItem> orderItems = buildOrderItems(request.getOrderItems());
+        List<OrderItem> orderItems = buildOrderItems(
+                request.getOrderItems());
+
         BigDecimal totalAmount = orderItems.stream()
                 .map(OrderItem::getTotalPrice)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        log.info("Order items built | count: {} | totalAmount: {}",
+                orderItems.size(), totalAmount);
 
         // Create order
         Order order = Order.builder()
@@ -66,12 +76,27 @@ public class OrderServiceImpl implements OrderService {
         orderItems.forEach(item -> item.setOrder(order));
 
         Order savedOrder = orderRepository.save(order);
+        log.info("Order saved | orderId: {} | orderNumber: {}",
+                savedOrder.getId(), savedOrder.getOrderNumber());
 
-        // Reduce stock for each product
-        request.getOrderItems().forEach(item ->
-                productServiceClient.reduceStock(item.getProductId(), item.getQuantity()));
+        // ✅ Single batch API call instead of forEach loop
+        List<StockUpdateRequest> stockUpdates = request
+                .getOrderItems()
+                .stream()
+                .map(item -> StockUpdateRequest.builder()
+                        .productId(item.getProductId())
+                        .quantity(item.getQuantity())
+                        .build())
+                .toList();
 
-        log.info("Order created successfully with order number: {}", savedOrder.getOrderNumber());
+        log.info("Reducing stock in batch | products count: {}",
+                stockUpdates.size());
+
+        productServiceClient.reduceStockBatch(stockUpdates);
+
+        log.info("Order created successfully | orderId: {} | orderNumber: {}",
+                savedOrder.getId(), savedOrder.getOrderNumber());
+
         return mapToResponse(savedOrder, user);
     }
 

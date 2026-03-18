@@ -2,6 +2,7 @@ package com.aptota.productservice.controller;
 
 import com.aptota.productservice.dto.ProductRequest;
 import com.aptota.productservice.dto.ProductResponse;
+import com.aptota.productservice.dto.StockUpdateRequest;
 import com.aptota.productservice.service.ProductService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
@@ -112,6 +113,18 @@ public class ProductController {
             @PathVariable Long id) {
         log.info("REST request to delete product with id: {}", id);
         productService.deleteProduct(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    // ✅ Single batch endpoint to reduce stock for multiple products
+    @PutMapping("/batch/reduce-stock")
+    public ResponseEntity<Void> reduceStockBatch(
+            @RequestBody @Valid List<StockUpdateRequest> requests) {
+        log.info("REST request to reduce stock in batch | products count: {}",
+                requests.size());
+        productService.reduceStockBatch(requests);
+        log.info("Batch stock reduction completed | products count: {}",
+                requests.size());
         return ResponseEntity.noContent().build();
     }
 }

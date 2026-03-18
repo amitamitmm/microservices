@@ -29,11 +29,22 @@ spring:
 eureka:
   client:
     service-url:
-      defaultZone: http://admin:admin123@localhost:8761/eureka/
+      defaultZone: ${EUREKA_CLIENT_SERVICEURL_DEFAULTZONE:http://admin:admin123@localhost:8761/eureka/}  # ✅ Added placeholder
   instance:
     prefer-ip-address: true
     lease-renewal-interval-in-seconds: 10
     lease-expiration-duration-in-seconds: 30
+    instance-id: ${spring.application.name}:${random.uuid}  # ✅ Unique instance ID for multiple instances
+
+feign:
+  circuitbreaker:
+    enabled: true
+  client:
+    config:
+      default:
+        connect-timeout: 5000    # ✅ 5 seconds connection timeout
+        read-timeout: 5000       # ✅ 5 seconds read timeout
+        logger-level: BASIC      # ✅ Log Feign requests/responses
 
 resilience4j:
   circuitbreaker:
@@ -43,15 +54,47 @@ resilience4j:
         failure-rate-threshold: 50
         wait-duration-in-open-state: 10s
         permitted-number-of-calls-in-half-open-state: 3
+        automatic-transition-from-open-to-half-open-enabled: true  # ✅ Added
+        minimum-number-of-calls: 5                                  # ✅ Added
+        record-exceptions:                                          # ✅ Added
+          - java.io.IOException
+          - java.util.concurrent.TimeoutException
+          - feign.FeignException
       user-service:
         sliding-window-size: 10
         failure-rate-threshold: 50
         wait-duration-in-open-state: 10s
         permitted-number-of-calls-in-half-open-state: 3
+        automatic-transition-from-open-to-half-open-enabled: true  # ✅ Added
+        minimum-number-of-calls: 5                                  # ✅ Added
+        record-exceptions:                                          # ✅ Added
+          - java.io.IOException
+          - java.util.concurrent.TimeoutException
+          - feign.FeignException
 
-feign:
-  circuitbreaker:
-    enabled: true
+  # ✅ Added - Retry config
+  retry:
+    instances:
+      product-service:
+        max-attempts: 3
+        wait-duration: 500ms
+        retry-exceptions:
+          - java.io.IOException
+          - feign.RetryableException
+      user-service:
+        max-attempts: 3
+        wait-duration: 500ms
+        retry-exceptions:
+          - java.io.IOException
+          - feign.RetryableException
+
+  # ✅ Added - Timeout per call
+  timelimiter:
+    instances:
+      product-service:
+        timeout-duration: 3s
+      user-service:
+        timeout-duration: 3s
 
 management:
   endpoints:
@@ -61,3 +104,18 @@ management:
   endpoint:
     health:
       show-details: always
+  # ✅ Added - Show circuit breaker in health
+  health:
+    circuitbreakers:
+      enabled: true
+
+logging:
+  level:
+    com.aptota.orderservice: INFO
+    com.aptota.orderservice.client: DEBUG   # ✅ Debug Feign clients
+    feign: DEBUG                             # ✅ Debug Feign requests
+    org.hibernate.SQL: DEBUG                 # ✅ Debug SQL queries
+    org.hibernate.type: TRACE               # ✅ Debug SQL params
+    com.aptota: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} %-5level [${spring.application.name}] [correlationId=%X{correlationId}] [%thread] [%logger{36}] - %msg%n"

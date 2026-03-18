@@ -119,3 +119,6 @@ logging:
     org.springframework.cloud.gateway: DEBUG
     com.aptota.gatewayservice: DEBUG
     reactor.netty: INFO
+    com.aptota: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} %-5level [${spring.application.name}] [correlationId=%X{correlationId}] [%thread] [%logger{36}] - %msg%n"

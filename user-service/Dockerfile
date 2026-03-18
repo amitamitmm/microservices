@@ -1,11 +1,7 @@
-#Start with a base image containing Java runtime
 FROM openjdk:25-ea-2-jdk-slim
-
-#Information about the maintainer of the image
-MAINTAINER aptota
-
-#Add the application's jar to the container
-COPY target/user-service-0.0.1-SNAPSHOT.jar user-service-0.0.1-SNAPSHOT.jar
-
-#Excecute the application
-ENTRYPOINT ["java", "-jar", "user-service-0.0.1-SNAPSHOT.jar"]
+LABEL maintainer="aptota"
+WORKDIR /app
+COPY target/user-service-0.0.1-SNAPSHOT.jar user-service.jar
+RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "user-service.jar"]

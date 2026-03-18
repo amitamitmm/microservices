@@ -1,7 +1,7 @@
 FROM openjdk:25-ea-2-jdk-slim
-
-MAINTAINER aptota
-
-COPY target/eureka-server-0.0.1-SNAPSHOT.jar eureka-server-0.0.1-SNAPSHOT.jar
-
-ENTRYPOINT ["java", "-jar", "eureka-server-0.0.1-SNAPSHOT.jar"]
+LABEL maintainer="aptota"
+WORKDIR /app
+COPY target/eureka-server-0.0.1-SNAPSHOT.jar eureka-server.jar
+RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*
+EXPOSE 8761
+ENTRYPOINT ["java", "-jar", "eureka-server.jar"]

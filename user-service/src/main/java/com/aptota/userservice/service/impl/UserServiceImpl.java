@@ -48,44 +48,70 @@ public class UserServiceImpl implements UserService {
     @Override
     @Transactional
     public JwtAuthResponse registerUser(UserRequestDto userRequestDto) {
-        log.info("Registering new user: {}", userRequestDto.getUsername());
+        log.info("Service: Registering new user | username: {} | email: {}",
+                userRequestDto.getUsername(),
+                userRequestDto.getEmail());
 
+        // Check username duplicate
         if (userRepository.existsByUsername(userRequestDto.getUsername())) {
+            log.warn("Service: Registration failed | username already taken: {}",
+                    userRequestDto.getUsername());
             throw new UserAlreadyExistException(
                     "Username already taken: " + userRequestDto.getUsername());
         }
+
+        // Check email duplicate
         if (userRepository.existsByEmail(userRequestDto.getEmail())) {
+            log.warn("Service: Registration failed | email already used: {}",
+                    userRequestDto.getEmail());
             throw new UserAlreadyExistException(
                     "Email already used: " + userRequestDto.getEmail());
         }
 
         try {
-            // Map to entity
+            log.debug("Service: Mapping user request to entity | username: {}",
+                    userRequestDto.getUsername());
+
             User user = userMapper.toEntity(userRequestDto);
 
             // Validate and assign roles
+            log.debug("Service: Validating roles: {}",
+                    userRequestDto.getRoles());
+
             Set<Role> roles = roleRepository
                     .findByUserRoleIn(userRequestDto.getRoles());
+
             if (roles.isEmpty()) {
+                log.error("Service: Registration failed | invalid roles: {}",
+                        userRequestDto.getRoles());
                 throw new IllegalArgumentException("Given role is invalid");
             }
-            user.setRoles(roles);
 
-            // Encode password
+            user.setRoles(roles);
             user.setPassword(passwordEncoder.encode(
                     userRequestDto.getPassword()));
 
             User savedUser = userRepository.save(user);
-            log.info("User registered successfully: {}",
-                    savedUser.getUsername());
 
-            // Generate JWT tokens after registration
+            log.info("Service: User registered successfully | id: {} | username: {} | roles: {}",
+                    savedUser.getId(),
+                    savedUser.getUsername(),
+                    roles.stream()
+                            .map(r -> r.getUserRole().toString())
+                            .collect(Collectors.joining(",")));
+
             UserDetails userDetails = userDetailsService
                     .loadUserByUsername(savedUser.getUsername());
+
+            log.debug("Service: Generating JWT tokens for user: {}",
+                    savedUser.getUsername());
 
             return buildJwtResponse(userDetails, savedUser);
 
         } catch (DataIntegrityViolationException e) {
+            log.error("Service: Registration failed due to data integrity violation | username: {} | error: {}",
+                    userRequestDto.getUsername(),
+                    e.getMessage());
             throw new UserAlreadyExistException(
                     "Username or email already exists");
         }
@@ -95,32 +121,44 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public JwtAuthResponse login(String username, String password) {
-        log.info("Login attempt for user: {}", username);
+        log.info("Service: Login attempt | username: {}", username);
 
         // Validate user exists
         User user = userRepository.findByUsername(username)
-                .orElseThrow(() -> new UserNotFoundException(
-                        "Invalid credentials"));
+                .orElseThrow(() -> {
+                    log.warn("Service: Login failed | user not found | username: {}",
+                            username);
+                    return new UserNotFoundException("Invalid credentials");
+                });
 
         // Validate password
         if (!passwordEncoder.matches(password, user.getPassword())) {
+            log.warn("Service: Login failed | invalid password | username: {}",
+                    username);
             throw new UserNotFoundException("Invalid credentials");
         }
 
         try {
-            // Authenticate via Spring Security
+            log.debug("Service: Authenticating user via Spring Security | username: {}",
+                    username);
+
             authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(
                             username, password));
+
         } catch (BadCredentialsException e) {
+            log.error("Service: Authentication failed | username: {} | error: {}",
+                    username, e.getMessage());
             throw new UserNotFoundException("Invalid credentials");
         }
 
-        // Load UserDetails and generate JWT
         UserDetails userDetails = userDetailsService
                 .loadUserByUsername(username);
 
-        log.info("User logged in successfully: {}", username);
+        log.info("Service: User logged in successfully | username: {} | id: {}",
+                username,
+                user.getId());
+
         return buildJwtResponse(userDetails, user);
     }
 
@@ -128,30 +166,41 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public JwtAuthResponse refreshToken(String refreshToken) {
-        log.info("Processing refresh token request");
+        log.info("Service: Processing refresh token request");
 
-        // Validate refresh token
+        // Validate token
         if (!jwtUtil.validateToken(refreshToken)) {
+            log.warn("Service: Refresh token validation failed | token is invalid or expired");
             throw new RuntimeException("Invalid or expired refresh token");
         }
 
-        // Ensure it is a REFRESH type token
+        // Validate token type
         String tokenType = jwtUtil.extractTokenType(refreshToken);
         if (!"REFRESH".equals(tokenType)) {
+            log.warn("Service: Refresh token failed | wrong token type: {} | expected: REFRESH",
+                    tokenType);
             throw new RuntimeException(
                     "Invalid token type. Expected REFRESH token");
         }
 
-        // Extract username and reload user
         String username = jwtUtil.extractUsername(refreshToken);
+        log.debug("Service: Refresh token valid | loading user: {}", username);
+
         User user = userRepository.findByUsername(username)
-                .orElseThrow(() -> new UserNotFoundException(
-                        "User not found: " + username));
+                .orElseThrow(() -> {
+                    log.error("Service: Refresh token failed | user not found: {}",
+                            username);
+                    return new UserNotFoundException(
+                            "User not found: " + username);
+                });
 
         UserDetails userDetails = userDetailsService
                 .loadUserByUsername(username);
 
-        log.info("Token refreshed successfully for user: {}", username);
+        log.info("Service: Token refreshed successfully | username: {} | id: {}",
+                username,
+                user.getId());
+
         return buildJwtResponse(userDetails, user);
     }
 
@@ -160,12 +209,27 @@ public class UserServiceImpl implements UserService {
     @Override
     @Transactional
     public UserResponseDto updateUser(UserRequestDto userRequestDto, Long id) {
-        log.info("Updating user with id: {}", id);
+        log.info("Service: Updating user | id: {} | username: {}",
+                id,
+                userRequestDto.getUsername());
+
         User user = userRepository.findById(id)
-                .orElseThrow(() -> new UserNotFoundException(
-                        "Cannot update - user not found with id: " + id));
+                .orElseThrow(() -> {
+                    log.error("Service: Update failed | user not found | id: {}", id);
+                    return new UserNotFoundException(
+                            "Cannot update - user not found with id: " + id);
+                });
+
+        log.debug("Service: User found for update | id: {} | current username: {}",
+                id,
+                user.getUsername());
 
         UserUtility.updateUserData(user, userRequestDto);
+
+        log.info("Service: User updated successfully | id: {} | username: {}",
+                id,
+                user.getUsername());
+
         return userMapper.toDto(user);
     }
 
@@ -173,20 +237,58 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserResponseDto findByUsername(String username) {
-        return userRepository.findByUsername(username)
+        log.info("Service: Finding user by username: {}", username);
+
+        UserResponseDto response = userRepository.findByUsername(username)
                 .map(userMapper::toDto)
-                .orElseThrow(() -> new UserNotFoundException(
-                        "User not found with username: " + username));
+                .orElseThrow(() -> {
+                    log.warn("Service: User not found | username: {}", username);
+                    return new UserNotFoundException(
+                            "User not found with username: " + username);
+                });
+
+        log.info("Service: User found successfully | username: {} | id: {}",
+                username,
+                response.getId());
+
+        return response;
+    }
+
+    // ─── Find by ID ───────────────────────────────────────────────────────────
+
+    @Override
+    public UserResponseDto findById(Long id) {
+        log.info("Service: Finding user by id: {}", id);
+
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> {
+                    log.warn("Service: User not found | id: {}", id);
+                    return new UserNotFoundException(
+                            "User not found with id: " + id);
+                });
+
+        log.info("Service: User found successfully | id: {} | username: {}",
+                id,
+                user.getUsername());
+
+        return userMapper.toDto(user);
     }
 
     // ─── Find All ─────────────────────────────────────────────────────────────
 
     @Override
     public List<UserResponseDto> findAll() {
-        return userRepository.findAll()
+        log.info("Service: Fetching all users");
+
+        List<UserResponseDto> users = userRepository.findAll()
                 .stream()
                 .map(userMapper::toDto)
                 .toList();
+
+        log.info("Service: Fetched all users successfully | total count: {}",
+                users.size());
+
+        return users;
     }
 
     // ─── Delete ───────────────────────────────────────────────────────────────
@@ -194,24 +296,36 @@ public class UserServiceImpl implements UserService {
     @Override
     @Transactional
     public void deleteUser(Long id) {
+        log.info("Service: Deleting user | id: {}", id);
+
         if (!userRepository.existsById(id)) {
+            log.error("Service: Delete failed | user not found | id: {}", id);
             throw new UserNotFoundException(
                     "Cannot delete - user not found with id: " + id);
         }
+
         userRepository.deleteById(id);
-        log.info("User deleted successfully with id: {}", id);
+
+        log.info("Service: User deleted successfully | id: {}", id);
     }
 
     // ─── Helper Methods ───────────────────────────────────────────────────────
 
     private JwtAuthResponse buildJwtResponse(UserDetails userDetails,
                                              User user) {
+        log.debug("Service: Building JWT response | username: {}",
+                userDetails.getUsername());
+
         String accessToken = jwtUtil.generateAccessToken(userDetails);
         String refreshToken = jwtUtil.generateRefreshToken(userDetails);
 
         String roles = user.getRoles().stream()
                 .map(role -> role.getUserRole().toString())
                 .collect(Collectors.joining(","));
+
+        log.debug("Service: JWT tokens generated successfully | username: {} | roles: {}",
+                userDetails.getUsername(),
+                roles);
 
         return JwtAuthResponse.builder()
                 .accessToken(accessToken)

@@ -2,8 +2,10 @@ package com.aptota.productservice.service.impl;
 
 import com.aptota.productservice.dto.ProductRequest;
 import com.aptota.productservice.dto.ProductResponse;
+import com.aptota.productservice.dto.StockUpdateRequest;
 import com.aptota.productservice.entity.Product;
 import com.aptota.productservice.exception.DuplicateSkuException;
+import com.aptota.productservice.exception.InsufficientStockException;
 import com.aptota.productservice.exception.ProductNotFoundException;
 import com.aptota.productservice.repository.ProductRepository;
 import com.aptota.productservice.service.ProductService;
@@ -14,6 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @Service
@@ -177,5 +180,67 @@ public class ProductServiceImpl implements ProductService {
                 .createdAt(product.getCreatedAt())
                 .updatedAt(product.getUpdatedAt())
                 .build();
+    }
+
+    // ProductServiceImpl
+    @Override
+    @Transactional
+    public void reduceStockBatch(List<StockUpdateRequest> requests) {
+        log.info("Processing batch stock reduction | count: {}",
+                requests.size());
+
+        // ✅ Fetch all products in ONE query
+        List<Long> productIds = requests.stream()
+                .map(StockUpdateRequest::getProductId)
+                .toList();
+
+        List<Product> products = productRepository
+                .findAllById(productIds);
+
+        if (products.size() != requests.size()) {
+            List<Long> foundIds = products.stream()
+                    .map(Product::getId)
+                    .toList();
+            List<Long> missingIds = productIds.stream()
+                    .filter(id -> !foundIds.contains(id))
+                    .toList();
+            throw new ProductNotFoundException(
+                    "Products not found with ids: " + missingIds);
+        }
+
+        // ✅ Build map for quick lookup
+        Map<Long, Product> productMap = products.stream()
+                .collect(Collectors.toMap(Product::getId,
+                        product -> product));
+
+        // ✅ Update all products in memory
+        requests.forEach(request -> {
+            Product product = productMap.get(request.getProductId());
+
+            if (product.getQuantity() < request.getQuantity()) {
+                throw new InsufficientStockException(
+                        "Insufficient stock for product: "
+                                + product.getName()
+                                + " | Available: " + product.getQuantity()
+                                + " | Requested: " + request.getQuantity());
+            }
+
+            product.setQuantity(
+                    product.getQuantity() - request.getQuantity());
+
+            log.debug("Stock reduced | productId: {} | name: {} | "
+                            + "previous: {} | reduced by: {} | remaining: {}",
+                    product.getId(),
+                    product.getName(),
+                    product.getQuantity() + request.getQuantity(),
+                    request.getQuantity(),
+                    product.getQuantity());
+        });
+
+        // ✅ Save all products in ONE batch query
+        productRepository.saveAll(products);
+
+        log.info("Batch stock reduction completed successfully | count: {}",
+                requests.size());
     }
 }

@@ -50,3 +50,9 @@ info:
     name: Eureka Server
     description: Service Discovery Server for Aptota Microservices
     version: 1.0.0
+
+logging:
+  level:
+    com.aptota: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} %-5level [${spring.application.name}] [correlationId=%X{correlationId}] [%thread] [%logger{36}] - %msg%n"
