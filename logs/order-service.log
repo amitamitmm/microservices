@@ -1,0 +1,2192 @@
+2026-03-24 01:08:53 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [background-preinit]
+                o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.0.1.Final
+2026-03-24 01:08:53 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                c.a.o.OrderServiceApplication - Starting OrderServiceApplication using Java 25.0.2 with PID 15774 (/Users/amit/Documents/CHOUDHARY/microservices/order-service/target/classes started by amit in /Users/amit/Documents/CHOUDHARY/microservices)
+2026-03-24 01:08:53 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                c.a.o.OrderServiceApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-24 01:08:54 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-24 01:08:54 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 41 ms. Found 1 JPA repository interface.
+2026-03-24 01:08:54 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.s.cloud.context.scope.GenericScope - BeanFactory id=075535d0-084e-315d-a523-239aaa8ff25d
+2026-03-24 01:08:54 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-03-24 01:08:54 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-03-24 01:08:54 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-03-24 01:08:54 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.18]
+2026-03-24 01:08:54 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 655 ms
+2026-03-24 01:08:54 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-03-24 01:08:54 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.2.4.Final
+2026-03-24 01:08:54 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-03-24 01:08:54 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-03-24 01:08:55 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@18f8c76d
+2026-03-24 01:08:55 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-03-24 01:08:55 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                org.hibernate.orm.deprecation - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-03-24 01:08:55 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/order_service]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.1
+	Default catalog/schema: order_service/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-03-24 01:08:55 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-03-24 01:08:55 DEBUG
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                org.hibernate.SQL - 
+    set client_min_messages = WARNING
+2026-03-24 01:08:55 DEBUG
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                org.hibernate.SQL - 
+    alter table if exists order_items 
+       drop constraint if exists FKbioxgbv59vetrxe0ejfubep1w
+2026-03-24 01:08:55 DEBUG
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                org.hibernate.SQL - 
+    drop table if exists order_items cascade
+2026-03-24 01:08:55 DEBUG
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                org.hibernate.SQL - 
+    drop table if exists orders cascade
+2026-03-24 01:08:55 DEBUG
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                org.hibernate.SQL - 
+    create table order_items (
+        quantity integer not null,
+        total_price numeric(10,2) not null,
+        unit_price numeric(10,2) not null,
+        id bigint generated by default as identity,
+        order_id bigint not null,
+        product_id bigint not null,
+        product_name varchar(255) not null,
+        product_sku varchar(255) not null,
+        primary key (id)
+    )
+2026-03-24 01:08:55 DEBUG
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                org.hibernate.SQL - 
+    create table orders (
+        total_amount numeric(10,2) not null,
+        created_at timestamp(6),
+        id bigint generated by default as identity,
+        updated_at timestamp(6),
+        user_id bigint not null,
+        notes varchar(255),
+        order_number varchar(255) not null unique,
+        payment_method varchar(255) not null,
+        shipping_address varchar(255) not null,
+        status varchar(255) not null check ((status in ('PENDING','CONFIRMED','PROCESSING','SHIPPED','DELIVERED','CANCELLED','REFUNDED'))),
+        primary key (id)
+    )
+2026-03-24 01:08:55 DEBUG
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                org.hibernate.SQL - 
+    alter table if exists order_items 
+       add constraint FKbioxgbv59vetrxe0ejfubep1w 
+       foreign key (order_id) 
+       references orders
+2026-03-24 01:08:55 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-03-24 01:08:55 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-03-24 01:08:55 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-03-24 01:08:56 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.s.c.o.FeignClientFactoryBean - For 'product-service' URL not provided. Will try picking an instance via load-balancing.
+2026-03-24 01:08:56 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.s.c.o.FeignClientFactoryBean - For 'user-service' URL not provided. Will try picking an instance via load-balancing.
+2026-03-24 01:08:56 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.s.c.l.c.LoadBalancerCacheAutoConfiguration$LoadBalancerCaffeineWarnLogger - Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-03-24 01:08:56 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.s.b.a.e.web.EndpointLinksResolver - Exposing 4 endpoints beneath base path '/actuator'
+2026-03-24 01:08:56 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on GET request for "http://localhost:8761/eureka/apps/": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:08:56 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                c.netflix.discovery.DiscoveryClient - Using default backup registry implementation which does not do anything.
+2026-03-24 01:08:56 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-03-24 01:08:56 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/order-service'
+2026-03-24 01:08:56 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                c.a.o.OrderServiceApplication - Started OrderServiceApplication in 2.961 seconds (process running for 8.735)
+2026-03-24 01:08:56 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on POST request for "http://localhost:8761/eureka/apps/ORDER-SERVICE": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:08:56 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                c.netflix.discovery.DiscoveryClient - DiscoveryClient_ORDER-SERVICE/order-service:b618086e-92fd-460a-ba54-7ad54f8d423d - registration failed Cannot execute request on any known server
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$1.execute(EurekaHttpClientDecorator.java:59)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.DiscoveryClient.register(DiscoveryClient.java:828)
+	at com.netflix.discovery.InstanceInfoReplicator.run(InstanceInfoReplicator.java:125)
+	at com.netflix.discovery.InstanceInfoReplicator$2.run(InstanceInfoReplicator.java:105)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:08:56 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                c.n.discovery.InstanceInfoReplicator - There was a problem with the instance info replicator
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$1.execute(EurekaHttpClientDecorator.java:59)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.DiscoveryClient.register(DiscoveryClient.java:828)
+	at com.netflix.discovery.InstanceInfoReplicator.run(InstanceInfoReplicator.java:125)
+	at com.netflix.discovery.InstanceInfoReplicator$2.run(InstanceInfoReplicator.java:105)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:09:06 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on PUT request for "http://localhost:8761/eureka/apps/ORDER-SERVICE/order-service:b618086e-92fd-460a-ba54-7ad54f8d423d": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:09:06 ERROR
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                c.netflix.discovery.DiscoveryClient - DiscoveryClient_ORDER-SERVICE/order-service:b618086e-92fd-460a-ba54-7ad54f8d423d - was unable to send heartbeat!
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.DiscoveryClient.renew(DiscoveryClient.java:845)
+	at com.netflix.discovery.DiscoveryClient$HeartbeatThread.run(DiscoveryClient.java:1403)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:09:16 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on PUT request for "http://localhost:8761/eureka/apps/ORDER-SERVICE/order-service:b618086e-92fd-460a-ba54-7ad54f8d423d": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:09:16 ERROR
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                c.netflix.discovery.DiscoveryClient - DiscoveryClient_ORDER-SERVICE/order-service:b618086e-92fd-460a-ba54-7ad54f8d423d - was unable to send heartbeat!
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.DiscoveryClient.renew(DiscoveryClient.java:845)
+	at com.netflix.discovery.DiscoveryClient$HeartbeatThread.run(DiscoveryClient.java:1403)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:09:22 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [SpringApplicationShutdownHook]
+                o.s.boot.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-03-24 01:09:22 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on POST request for "http://localhost:8761/eureka/apps/ORDER-SERVICE": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:09:22 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                c.netflix.discovery.DiscoveryClient - DiscoveryClient_ORDER-SERVICE/order-service:b618086e-92fd-460a-ba54-7ad54f8d423d - registration failed Cannot execute request on any known server
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$1.execute(EurekaHttpClientDecorator.java:59)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.DiscoveryClient.register(DiscoveryClient.java:828)
+	at com.netflix.discovery.InstanceInfoReplicator.run(InstanceInfoReplicator.java:125)
+	at com.netflix.discovery.InstanceInfoReplicator$2.run(InstanceInfoReplicator.java:105)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:09:22 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                c.n.discovery.InstanceInfoReplicator - There was a problem with the instance info replicator
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$1.execute(EurekaHttpClientDecorator.java:59)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.DiscoveryClient.register(DiscoveryClient.java:828)
+	at com.netflix.discovery.InstanceInfoReplicator.run(InstanceInfoReplicator.java:125)
+	at com.netflix.discovery.InstanceInfoReplicator$2.run(InstanceInfoReplicator.java:105)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:09:24 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [tomcat-shutdown]
+                o.s.boot.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-03-24 01:09:24 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [SpringApplicationShutdownHook]
+                o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-03-24 01:09:24 DEBUG
+                [order-service]
+                [traceId= spanId=]
+                [SpringApplicationShutdownHook]
+                org.hibernate.SQL - 
+    set client_min_messages = WARNING
+2026-03-24 01:09:24 DEBUG
+                [order-service]
+                [traceId= spanId=]
+                [SpringApplicationShutdownHook]
+                org.hibernate.SQL - 
+    alter table if exists order_items 
+       drop constraint if exists FKbioxgbv59vetrxe0ejfubep1w
+2026-03-24 01:09:24 DEBUG
+                [order-service]
+                [traceId= spanId=]
+                [SpringApplicationShutdownHook]
+                org.hibernate.SQL - 
+    drop table if exists order_items cascade
+2026-03-24 01:09:24 DEBUG
+                [order-service]
+                [traceId= spanId=]
+                [SpringApplicationShutdownHook]
+                org.hibernate.SQL - 
+    drop table if exists orders cascade
+2026-03-24 01:09:24 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [SpringApplicationShutdownHook]
+                com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-03-24 01:09:24 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [SpringApplicationShutdownHook]
+                com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-03-24 01:09:48 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [background-preinit]
+                o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.0.1.Final
+2026-03-24 01:09:48 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                c.a.o.OrderServiceApplication - Starting OrderServiceApplication using Java 25.0.2 with PID 15808 (/Users/amit/Documents/CHOUDHARY/microservices/order-service/target/classes started by amit in /Users/amit/Documents/CHOUDHARY/microservices)
+2026-03-24 01:09:48 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                c.a.o.OrderServiceApplication - No active profile set, falling back to 1 default profile: "default"
+2026-03-24 01:09:48 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-24 01:09:48 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 44 ms. Found 1 JPA repository interface.
+2026-03-24 01:09:48 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.s.cloud.context.scope.GenericScope - BeanFactory id=075535d0-084e-315d-a523-239aaa8ff25d
+2026-03-24 01:09:48 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-03-24 01:09:48 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-03-24 01:09:48 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-03-24 01:09:48 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.18]
+2026-03-24 01:09:48 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 661 ms
+2026-03-24 01:09:48 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-03-24 01:09:48 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.2.4.Final
+2026-03-24 01:09:49 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-03-24 01:09:49 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-03-24 01:09:49 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@9214725
+2026-03-24 01:09:49 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-03-24 01:09:49 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                org.hibernate.orm.deprecation - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-03-24 01:09:49 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/order_service]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.1
+	Default catalog/schema: order_service/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-03-24 01:09:49 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-03-24 01:09:49 DEBUG
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                org.hibernate.SQL - 
+    set client_min_messages = WARNING
+2026-03-24 01:09:49 DEBUG
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                org.hibernate.SQL - 
+    alter table if exists order_items 
+       drop constraint if exists FKbioxgbv59vetrxe0ejfubep1w
+2026-03-24 01:09:49 DEBUG
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                org.hibernate.SQL - 
+    drop table if exists order_items cascade
+2026-03-24 01:09:49 DEBUG
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                org.hibernate.SQL - 
+    drop table if exists orders cascade
+2026-03-24 01:09:49 DEBUG
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                org.hibernate.SQL - 
+    create table order_items (
+        quantity integer not null,
+        total_price numeric(10,2) not null,
+        unit_price numeric(10,2) not null,
+        id bigint generated by default as identity,
+        order_id bigint not null,
+        product_id bigint not null,
+        product_name varchar(255) not null,
+        product_sku varchar(255) not null,
+        primary key (id)
+    )
+2026-03-24 01:09:49 DEBUG
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                org.hibernate.SQL - 
+    create table orders (
+        total_amount numeric(10,2) not null,
+        created_at timestamp(6),
+        id bigint generated by default as identity,
+        updated_at timestamp(6),
+        user_id bigint not null,
+        notes varchar(255),
+        order_number varchar(255) not null unique,
+        payment_method varchar(255) not null,
+        shipping_address varchar(255) not null,
+        status varchar(255) not null check ((status in ('PENDING','CONFIRMED','PROCESSING','SHIPPED','DELIVERED','CANCELLED','REFUNDED'))),
+        primary key (id)
+    )
+2026-03-24 01:09:49 DEBUG
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                org.hibernate.SQL - 
+    alter table if exists order_items 
+       add constraint FKbioxgbv59vetrxe0ejfubep1w 
+       foreign key (order_id) 
+       references orders
+2026-03-24 01:09:49 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-03-24 01:09:49 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-03-24 01:09:49 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-03-24 01:09:49 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.s.c.o.FeignClientFactoryBean - For 'product-service' URL not provided. Will try picking an instance via load-balancing.
+2026-03-24 01:09:49 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.s.c.o.FeignClientFactoryBean - For 'user-service' URL not provided. Will try picking an instance via load-balancing.
+2026-03-24 01:09:50 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.s.c.l.c.LoadBalancerCacheAutoConfiguration$LoadBalancerCaffeineWarnLogger - Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-03-24 01:09:50 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.s.b.a.e.web.EndpointLinksResolver - Exposing 4 endpoints beneath base path '/actuator'
+2026-03-24 01:09:50 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on GET request for "http://localhost:8761/eureka/apps/": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:09:50 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                c.netflix.discovery.DiscoveryClient - Using default backup registry implementation which does not do anything.
+2026-03-24 01:09:50 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-03-24 01:09:50 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/order-service'
+2026-03-24 01:09:50 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [main]
+                c.a.o.OrderServiceApplication - Started OrderServiceApplication in 2.606 seconds (process running for 7.868)
+2026-03-24 01:09:50 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on POST request for "http://localhost:8761/eureka/apps/ORDER-SERVICE": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:09:50 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                c.netflix.discovery.DiscoveryClient - DiscoveryClient_ORDER-SERVICE/order-service:d4364ee7-ee20-4333-8c4d-1f70e7e1661c - registration failed Cannot execute request on any known server
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$1.execute(EurekaHttpClientDecorator.java:59)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.DiscoveryClient.register(DiscoveryClient.java:828)
+	at com.netflix.discovery.InstanceInfoReplicator.run(InstanceInfoReplicator.java:125)
+	at com.netflix.discovery.InstanceInfoReplicator$2.run(InstanceInfoReplicator.java:105)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:09:50 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                c.n.discovery.InstanceInfoReplicator - There was a problem with the instance info replicator
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$1.execute(EurekaHttpClientDecorator.java:59)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.DiscoveryClient.register(DiscoveryClient.java:828)
+	at com.netflix.discovery.InstanceInfoReplicator.run(InstanceInfoReplicator.java:125)
+	at com.netflix.discovery.InstanceInfoReplicator$2.run(InstanceInfoReplicator.java:105)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:10:00 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on PUT request for "http://localhost:8761/eureka/apps/ORDER-SERVICE/order-service:d4364ee7-ee20-4333-8c4d-1f70e7e1661c": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:10:00 ERROR
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                c.netflix.discovery.DiscoveryClient - DiscoveryClient_ORDER-SERVICE/order-service:d4364ee7-ee20-4333-8c4d-1f70e7e1661c - was unable to send heartbeat!
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.DiscoveryClient.renew(DiscoveryClient.java:845)
+	at com.netflix.discovery.DiscoveryClient$HeartbeatThread.run(DiscoveryClient.java:1403)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:10:10 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on PUT request for "http://localhost:8761/eureka/apps/ORDER-SERVICE/order-service:d4364ee7-ee20-4333-8c4d-1f70e7e1661c": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:10:10 ERROR
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                c.netflix.discovery.DiscoveryClient - DiscoveryClient_ORDER-SERVICE/order-service:d4364ee7-ee20-4333-8c4d-1f70e7e1661c - was unable to send heartbeat!
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.DiscoveryClient.renew(DiscoveryClient.java:845)
+	at com.netflix.discovery.DiscoveryClient$HeartbeatThread.run(DiscoveryClient.java:1403)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:10:20 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-CacheRefreshExecutor-%d]
+                c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on GET request for "http://localhost:8761/eureka/apps/": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:10:20 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on PUT request for "http://localhost:8761/eureka/apps/ORDER-SERVICE/order-service:d4364ee7-ee20-4333-8c4d-1f70e7e1661c": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:10:20 ERROR
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                c.netflix.discovery.DiscoveryClient - DiscoveryClient_ORDER-SERVICE/order-service:d4364ee7-ee20-4333-8c4d-1f70e7e1661c - was unable to send heartbeat!
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.DiscoveryClient.renew(DiscoveryClient.java:845)
+	at com.netflix.discovery.DiscoveryClient$HeartbeatThread.run(DiscoveryClient.java:1403)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:10:20 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on POST request for "http://localhost:8761/eureka/apps/ORDER-SERVICE": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:10:20 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                c.netflix.discovery.DiscoveryClient - DiscoveryClient_ORDER-SERVICE/order-service:d4364ee7-ee20-4333-8c4d-1f70e7e1661c - registration failed Cannot execute request on any known server
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$1.execute(EurekaHttpClientDecorator.java:59)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.DiscoveryClient.register(DiscoveryClient.java:828)
+	at com.netflix.discovery.InstanceInfoReplicator.run(InstanceInfoReplicator.java:125)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:10:20 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                c.n.discovery.InstanceInfoReplicator - There was a problem with the instance info replicator
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$1.execute(EurekaHttpClientDecorator.java:59)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.DiscoveryClient.register(DiscoveryClient.java:828)
+	at com.netflix.discovery.InstanceInfoReplicator.run(InstanceInfoReplicator.java:125)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:10:30 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on PUT request for "http://localhost:8761/eureka/apps/ORDER-SERVICE/order-service:d4364ee7-ee20-4333-8c4d-1f70e7e1661c": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:10:30 ERROR
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                c.netflix.discovery.DiscoveryClient - DiscoveryClient_ORDER-SERVICE/order-service:d4364ee7-ee20-4333-8c4d-1f70e7e1661c - was unable to send heartbeat!
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.DiscoveryClient.renew(DiscoveryClient.java:845)
+	at com.netflix.discovery.DiscoveryClient$HeartbeatThread.run(DiscoveryClient.java:1403)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:10:40 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on PUT request for "http://localhost:8761/eureka/apps/ORDER-SERVICE/order-service:d4364ee7-ee20-4333-8c4d-1f70e7e1661c": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:10:40 ERROR
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                c.netflix.discovery.DiscoveryClient - DiscoveryClient_ORDER-SERVICE/order-service:d4364ee7-ee20-4333-8c4d-1f70e7e1661c - was unable to send heartbeat!
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.DiscoveryClient.renew(DiscoveryClient.java:845)
+	at com.netflix.discovery.DiscoveryClient$HeartbeatThread.run(DiscoveryClient.java:1403)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:10:50 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-CacheRefreshExecutor-%d]
+                c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on GET request for "http://localhost:8761/eureka/apps/": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:10:50 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on POST request for "http://localhost:8761/eureka/apps/ORDER-SERVICE": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:10:50 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                c.netflix.discovery.DiscoveryClient - DiscoveryClient_ORDER-SERVICE/order-service:d4364ee7-ee20-4333-8c4d-1f70e7e1661c - registration failed Cannot execute request on any known server
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$1.execute(EurekaHttpClientDecorator.java:59)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.DiscoveryClient.register(DiscoveryClient.java:828)
+	at com.netflix.discovery.InstanceInfoReplicator.run(InstanceInfoReplicator.java:125)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:10:50 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                c.n.discovery.InstanceInfoReplicator - There was a problem with the instance info replicator
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$1.execute(EurekaHttpClientDecorator.java:59)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.DiscoveryClient.register(DiscoveryClient.java:828)
+	at com.netflix.discovery.InstanceInfoReplicator.run(InstanceInfoReplicator.java:125)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:10:50 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on PUT request for "http://localhost:8761/eureka/apps/ORDER-SERVICE/order-service:d4364ee7-ee20-4333-8c4d-1f70e7e1661c": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:10:50 ERROR
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                c.netflix.discovery.DiscoveryClient - DiscoveryClient_ORDER-SERVICE/order-service:d4364ee7-ee20-4333-8c4d-1f70e7e1661c - was unable to send heartbeat!
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.DiscoveryClient.renew(DiscoveryClient.java:845)
+	at com.netflix.discovery.DiscoveryClient$HeartbeatThread.run(DiscoveryClient.java:1403)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:11:00 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on PUT request for "http://localhost:8761/eureka/apps/ORDER-SERVICE/order-service:d4364ee7-ee20-4333-8c4d-1f70e7e1661c": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:11:00 ERROR
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                c.netflix.discovery.DiscoveryClient - DiscoveryClient_ORDER-SERVICE/order-service:d4364ee7-ee20-4333-8c4d-1f70e7e1661c - was unable to send heartbeat!
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.DiscoveryClient.renew(DiscoveryClient.java:845)
+	at com.netflix.discovery.DiscoveryClient$HeartbeatThread.run(DiscoveryClient.java:1403)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:11:10 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on PUT request for "http://localhost:8761/eureka/apps/ORDER-SERVICE/order-service:d4364ee7-ee20-4333-8c4d-1f70e7e1661c": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:11:10 ERROR
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                c.netflix.discovery.DiscoveryClient - DiscoveryClient_ORDER-SERVICE/order-service:d4364ee7-ee20-4333-8c4d-1f70e7e1661c - was unable to send heartbeat!
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.DiscoveryClient.renew(DiscoveryClient.java:845)
+	at com.netflix.discovery.DiscoveryClient$HeartbeatThread.run(DiscoveryClient.java:1403)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:11:20 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-CacheRefreshExecutor-%d]
+                c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on GET request for "http://localhost:8761/eureka/apps/": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:11:20 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on POST request for "http://localhost:8761/eureka/apps/ORDER-SERVICE": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:11:20 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                c.netflix.discovery.DiscoveryClient - DiscoveryClient_ORDER-SERVICE/order-service:d4364ee7-ee20-4333-8c4d-1f70e7e1661c - registration failed Cannot execute request on any known server
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$1.execute(EurekaHttpClientDecorator.java:59)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.DiscoveryClient.register(DiscoveryClient.java:828)
+	at com.netflix.discovery.InstanceInfoReplicator.run(InstanceInfoReplicator.java:125)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:11:20 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                c.n.discovery.InstanceInfoReplicator - There was a problem with the instance info replicator
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$1.execute(EurekaHttpClientDecorator.java:59)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.DiscoveryClient.register(DiscoveryClient.java:828)
+	at com.netflix.discovery.InstanceInfoReplicator.run(InstanceInfoReplicator.java:125)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:11:20 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on PUT request for "http://localhost:8761/eureka/apps/ORDER-SERVICE/order-service:d4364ee7-ee20-4333-8c4d-1f70e7e1661c": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:11:20 ERROR
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                c.netflix.discovery.DiscoveryClient - DiscoveryClient_ORDER-SERVICE/order-service:d4364ee7-ee20-4333-8c4d-1f70e7e1661c - was unable to send heartbeat!
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.DiscoveryClient.renew(DiscoveryClient.java:845)
+	at com.netflix.discovery.DiscoveryClient$HeartbeatThread.run(DiscoveryClient.java:1403)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:11:30 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on PUT request for "http://localhost:8761/eureka/apps/ORDER-SERVICE/order-service:d4364ee7-ee20-4333-8c4d-1f70e7e1661c": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:11:30 ERROR
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                c.netflix.discovery.DiscoveryClient - DiscoveryClient_ORDER-SERVICE/order-service:d4364ee7-ee20-4333-8c4d-1f70e7e1661c - was unable to send heartbeat!
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.DiscoveryClient.renew(DiscoveryClient.java:845)
+	at com.netflix.discovery.DiscoveryClient$HeartbeatThread.run(DiscoveryClient.java:1403)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:11:40 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on PUT request for "http://localhost:8761/eureka/apps/ORDER-SERVICE/order-service:d4364ee7-ee20-4333-8c4d-1f70e7e1661c": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:11:40 ERROR
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                c.netflix.discovery.DiscoveryClient - DiscoveryClient_ORDER-SERVICE/order-service:d4364ee7-ee20-4333-8c4d-1f70e7e1661c - was unable to send heartbeat!
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.DiscoveryClient.renew(DiscoveryClient.java:845)
+	at com.netflix.discovery.DiscoveryClient$HeartbeatThread.run(DiscoveryClient.java:1403)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:11:50 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-CacheRefreshExecutor-%d]
+                c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on GET request for "http://localhost:8761/eureka/apps/": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:11:50 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on POST request for "http://localhost:8761/eureka/apps/ORDER-SERVICE": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:11:50 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                c.netflix.discovery.DiscoveryClient - DiscoveryClient_ORDER-SERVICE/order-service:d4364ee7-ee20-4333-8c4d-1f70e7e1661c - registration failed Cannot execute request on any known server
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$1.execute(EurekaHttpClientDecorator.java:59)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.DiscoveryClient.register(DiscoveryClient.java:828)
+	at com.netflix.discovery.InstanceInfoReplicator.run(InstanceInfoReplicator.java:125)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:11:50 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                c.n.discovery.InstanceInfoReplicator - There was a problem with the instance info replicator
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$1.execute(EurekaHttpClientDecorator.java:59)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.DiscoveryClient.register(DiscoveryClient.java:828)
+	at com.netflix.discovery.InstanceInfoReplicator.run(InstanceInfoReplicator.java:125)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:11:50 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on PUT request for "http://localhost:8761/eureka/apps/ORDER-SERVICE/order-service:d4364ee7-ee20-4333-8c4d-1f70e7e1661c": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:11:50 ERROR
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                c.netflix.discovery.DiscoveryClient - DiscoveryClient_ORDER-SERVICE/order-service:d4364ee7-ee20-4333-8c4d-1f70e7e1661c - was unable to send heartbeat!
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.DiscoveryClient.renew(DiscoveryClient.java:845)
+	at com.netflix.discovery.DiscoveryClient$HeartbeatThread.run(DiscoveryClient.java:1403)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:12:00 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on PUT request for "http://localhost:8761/eureka/apps/ORDER-SERVICE/order-service:d4364ee7-ee20-4333-8c4d-1f70e7e1661c": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:12:00 ERROR
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                c.netflix.discovery.DiscoveryClient - DiscoveryClient_ORDER-SERVICE/order-service:d4364ee7-ee20-4333-8c4d-1f70e7e1661c - was unable to send heartbeat!
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.DiscoveryClient.renew(DiscoveryClient.java:845)
+	at com.netflix.discovery.DiscoveryClient$HeartbeatThread.run(DiscoveryClient.java:1403)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:12:10 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on PUT request for "http://localhost:8761/eureka/apps/ORDER-SERVICE/order-service:d4364ee7-ee20-4333-8c4d-1f70e7e1661c": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:12:10 ERROR
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                c.netflix.discovery.DiscoveryClient - DiscoveryClient_ORDER-SERVICE/order-service:d4364ee7-ee20-4333-8c4d-1f70e7e1661c - was unable to send heartbeat!
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.DiscoveryClient.renew(DiscoveryClient.java:845)
+	at com.netflix.discovery.DiscoveryClient$HeartbeatThread.run(DiscoveryClient.java:1403)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:12:20 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-CacheRefreshExecutor-%d]
+                c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on GET request for "http://localhost:8761/eureka/apps/": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:12:20 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on POST request for "http://localhost:8761/eureka/apps/ORDER-SERVICE": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:12:20 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                c.netflix.discovery.DiscoveryClient - DiscoveryClient_ORDER-SERVICE/order-service:d4364ee7-ee20-4333-8c4d-1f70e7e1661c - registration failed Cannot execute request on any known server
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$1.execute(EurekaHttpClientDecorator.java:59)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.DiscoveryClient.register(DiscoveryClient.java:828)
+	at com.netflix.discovery.InstanceInfoReplicator.run(InstanceInfoReplicator.java:125)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:12:20 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                c.n.discovery.InstanceInfoReplicator - There was a problem with the instance info replicator
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$1.execute(EurekaHttpClientDecorator.java:59)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.DiscoveryClient.register(DiscoveryClient.java:828)
+	at com.netflix.discovery.InstanceInfoReplicator.run(InstanceInfoReplicator.java:125)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:12:20 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on PUT request for "http://localhost:8761/eureka/apps/ORDER-SERVICE/order-service:d4364ee7-ee20-4333-8c4d-1f70e7e1661c": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:12:20 ERROR
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                c.netflix.discovery.DiscoveryClient - DiscoveryClient_ORDER-SERVICE/order-service:d4364ee7-ee20-4333-8c4d-1f70e7e1661c - was unable to send heartbeat!
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.DiscoveryClient.renew(DiscoveryClient.java:845)
+	at com.netflix.discovery.DiscoveryClient$HeartbeatThread.run(DiscoveryClient.java:1403)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:12:20 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                c.n.d.s.t.d.RetryableEurekaHttpClient - Request execution failed with message: I/O error on POST request for "http://localhost:8761/eureka/apps/ORDER-SERVICE": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:12:20 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                c.netflix.discovery.DiscoveryClient - DiscoveryClient_ORDER-SERVICE/order-service:d4364ee7-ee20-4333-8c4d-1f70e7e1661c - registration failed Cannot execute request on any known server
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$1.execute(EurekaHttpClientDecorator.java:59)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.DiscoveryClient.register(DiscoveryClient.java:828)
+	at com.netflix.discovery.InstanceInfoReplicator.run(InstanceInfoReplicator.java:125)
+	at com.netflix.discovery.InstanceInfoReplicator$2.run(InstanceInfoReplicator.java:105)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:12:20 WARN 
+                [order-service]
+                [traceId= spanId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                c.n.discovery.InstanceInfoReplicator - There was a problem with the instance info replicator
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$1.execute(EurekaHttpClientDecorator.java:59)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.DiscoveryClient.register(DiscoveryClient.java:828)
+	at com.netflix.discovery.InstanceInfoReplicator.run(InstanceInfoReplicator.java:125)
+	at com.netflix.discovery.InstanceInfoReplicator$2.run(InstanceInfoReplicator.java:105)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:12:20 INFO 
+                [order-service]
+                [traceId= spanId=]
+                [SpringApplicationShutdownHook]
+                o.s.boot.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-03-24 01:16:26 INFO 
+                [order-service]
+                [correlationId=]
+                [background-preinit]
+                [o.h.validator.internal.util.Version] - HV000001: Hibernate Validator 9.0.1.Final
+2026-03-24 01:16:26 INFO 
+                [order-service]
+                [correlationId=]
+                [main]
+                [c.a.o.OrderServiceApplication] - Starting OrderServiceApplication using Java 25.0.2 with PID 16406 (/Users/amit/Documents/CHOUDHARY/microservices/order-service/target/classes started by amit in /Users/amit/Documents/CHOUDHARY/microservices)
+2026-03-24 01:16:26 INFO 
+                [order-service]
+                [correlationId=]
+                [main]
+                [c.a.o.OrderServiceApplication] - No active profile set, falling back to 1 default profile: "default"
+2026-03-24 01:16:27 INFO 
+                [order-service]
+                [correlationId=]
+                [main]
+                [o.s.d.r.c.RepositoryConfigurationDelegate] - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-24 01:16:27 INFO 
+                [order-service]
+                [correlationId=]
+                [main]
+                [o.s.d.r.c.RepositoryConfigurationDelegate] - Finished Spring Data repository scanning in 39 ms. Found 1 JPA repository interface.
+2026-03-24 01:16:27 INFO 
+                [order-service]
+                [correlationId=]
+                [main]
+                [o.s.cloud.context.scope.GenericScope] - BeanFactory id=c348e898-cb00-3000-81ba-08b771c7a0a8
+2026-03-24 01:16:27 INFO 
+                [order-service]
+                [correlationId=]
+                [main]
+                [o.s.boot.tomcat.TomcatWebServer] - Tomcat initialized with port 8080 (http)
+2026-03-24 01:16:27 INFO 
+                [order-service]
+                [correlationId=]
+                [main]
+                [o.a.coyote.http11.Http11NioProtocol] - Initializing ProtocolHandler ["http-nio-8080"]
+2026-03-24 01:16:27 INFO 
+                [order-service]
+                [correlationId=]
+                [main]
+                [o.a.catalina.core.StandardService] - Starting service [Tomcat]
+2026-03-24 01:16:27 INFO 
+                [order-service]
+                [correlationId=]
+                [main]
+                [o.a.catalina.core.StandardEngine] - Starting Servlet engine: [Apache Tomcat/11.0.18]
+2026-03-24 01:16:27 INFO 
+                [order-service]
+                [correlationId=]
+                [main]
+                [o.s.b.w.c.s.WebApplicationContextInitializer] - Root WebApplicationContext: initialization completed in 659 ms
+2026-03-24 01:16:27 INFO 
+                [order-service]
+                [correlationId=]
+                [main]
+                [org.hibernate.orm.jpa] - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-03-24 01:16:27 INFO 
+                [order-service]
+                [correlationId=]
+                [main]
+                [org.hibernate.orm.core] - HHH000001: Hibernate ORM core version 7.2.4.Final
+2026-03-24 01:16:27 INFO 
+                [order-service]
+                [correlationId=]
+                [main]
+                [o.s.o.j.p.SpringPersistenceUnitInfo] - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-03-24 01:16:27 INFO 
+                [order-service]
+                [correlationId=]
+                [main]
+                [com.zaxxer.hikari.HikariDataSource] - HikariPool-1 - Starting...
+2026-03-24 01:16:27 INFO 
+                [order-service]
+                [correlationId=]
+                [main]
+                [com.zaxxer.hikari.pool.HikariPool] - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@52b2c255
+2026-03-24 01:16:27 INFO 
+                [order-service]
+                [correlationId=]
+                [main]
+                [com.zaxxer.hikari.HikariDataSource] - HikariPool-1 - Start completed.
+2026-03-24 01:16:27 WARN 
+                [order-service]
+                [correlationId=]
+                [main]
+                [org.hibernate.orm.deprecation] - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-03-24 01:16:27 INFO 
+                [order-service]
+                [correlationId=]
+                [main]
+                [o.hibernate.orm.connections.pooling] - HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/order_service]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.1
+	Default catalog/schema: order_service/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-03-24 01:16:28 INFO 
+                [order-service]
+                [correlationId=]
+                [main]
+                [org.hibernate.orm.core] - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-03-24 01:16:28 DEBUG
+                [order-service]
+                [correlationId=]
+                [main]
+                [org.hibernate.SQL] - 
+    set client_min_messages = WARNING
+2026-03-24 01:16:28 DEBUG
+                [order-service]
+                [correlationId=]
+                [main]
+                [org.hibernate.SQL] - 
+    alter table if exists order_items 
+       drop constraint if exists FKbioxgbv59vetrxe0ejfubep1w
+2026-03-24 01:16:28 DEBUG
+                [order-service]
+                [correlationId=]
+                [main]
+                [org.hibernate.SQL] - 
+    drop table if exists order_items cascade
+2026-03-24 01:16:28 DEBUG
+                [order-service]
+                [correlationId=]
+                [main]
+                [org.hibernate.SQL] - 
+    drop table if exists orders cascade
+2026-03-24 01:16:28 DEBUG
+                [order-service]
+                [correlationId=]
+                [main]
+                [org.hibernate.SQL] - 
+    create table order_items (
+        quantity integer not null,
+        total_price numeric(10,2) not null,
+        unit_price numeric(10,2) not null,
+        id bigint generated by default as identity,
+        order_id bigint not null,
+        product_id bigint not null,
+        product_name varchar(255) not null,
+        product_sku varchar(255) not null,
+        primary key (id)
+    )
+2026-03-24 01:16:28 DEBUG
+                [order-service]
+                [correlationId=]
+                [main]
+                [org.hibernate.SQL] - 
+    create table orders (
+        total_amount numeric(10,2) not null,
+        created_at timestamp(6),
+        id bigint generated by default as identity,
+        updated_at timestamp(6),
+        user_id bigint not null,
+        notes varchar(255),
+        order_number varchar(255) not null unique,
+        payment_method varchar(255) not null,
+        shipping_address varchar(255) not null,
+        status varchar(255) not null check ((status in ('PENDING','CONFIRMED','PROCESSING','SHIPPED','DELIVERED','CANCELLED','REFUNDED'))),
+        primary key (id)
+    )
+2026-03-24 01:16:28 DEBUG
+                [order-service]
+                [correlationId=]
+                [main]
+                [org.hibernate.SQL] - 
+    alter table if exists order_items 
+       add constraint FKbioxgbv59vetrxe0ejfubep1w 
+       foreign key (order_id) 
+       references orders
+2026-03-24 01:16:28 INFO 
+                [order-service]
+                [correlationId=]
+                [main]
+                [o.s.o.j.LocalContainerEntityManagerFactoryBean] - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-03-24 01:16:28 INFO 
+                [order-service]
+                [correlationId=]
+                [main]
+                [o.s.d.j.r.q.QueryEnhancerFactories] - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-03-24 01:16:28 WARN 
+                [order-service]
+                [correlationId=]
+                [main]
+                [o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration] - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-03-24 01:16:28 INFO 
+                [order-service]
+                [correlationId=]
+                [main]
+                [o.s.c.o.FeignClientFactoryBean] - For 'product-service' URL not provided. Will try picking an instance via load-balancing.
+2026-03-24 01:16:28 INFO 
+                [order-service]
+                [correlationId=]
+                [main]
+                [o.s.c.o.FeignClientFactoryBean] - For 'user-service' URL not provided. Will try picking an instance via load-balancing.
+2026-03-24 01:16:28 WARN 
+                [order-service]
+                [correlationId=]
+                [main]
+                [o.s.c.l.c.LoadBalancerCacheAutoConfiguration$LoadBalancerCaffeineWarnLogger] - Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-03-24 01:16:28 INFO 
+                [order-service]
+                [correlationId=]
+                [main]
+                [o.s.b.a.e.web.EndpointLinksResolver] - Exposing 4 endpoints beneath base path '/actuator'
+2026-03-24 01:16:29 WARN 
+                [order-service]
+                [correlationId=]
+                [main]
+                [c.n.d.s.t.d.RetryableEurekaHttpClient] - Request execution failed with message: I/O error on GET request for "http://localhost:8761/eureka/apps/": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:16:29 WARN 
+                [order-service]
+                [correlationId=]
+                [main]
+                [c.netflix.discovery.DiscoveryClient] - Using default backup registry implementation which does not do anything.
+2026-03-24 01:16:29 INFO 
+                [order-service]
+                [correlationId=]
+                [main]
+                [o.a.coyote.http11.Http11NioProtocol] - Starting ProtocolHandler ["http-nio-8080"]
+2026-03-24 01:16:29 INFO 
+                [order-service]
+                [correlationId=]
+                [main]
+                [o.s.boot.tomcat.TomcatWebServer] - Tomcat started on port 8080 (http) with context path '/order-service'
+2026-03-24 01:16:29 INFO 
+                [order-service]
+                [correlationId=]
+                [main]
+                [c.a.o.OrderServiceApplication] - Started OrderServiceApplication in 2.462 seconds (process running for 7.766)
+2026-03-24 01:16:29 WARN 
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                [c.n.d.s.t.d.RetryableEurekaHttpClient] - Request execution failed with message: I/O error on POST request for "http://localhost:8761/eureka/apps/ORDER-SERVICE": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:16:29 WARN 
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                [c.netflix.discovery.DiscoveryClient] - DiscoveryClient_ORDER-SERVICE/order-service:b465cfa1-a6b3-4457-b562-bf220e63ecbc - registration failed Cannot execute request on any known server
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$1.execute(EurekaHttpClientDecorator.java:59)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.DiscoveryClient.register(DiscoveryClient.java:828)
+	at com.netflix.discovery.InstanceInfoReplicator.run(InstanceInfoReplicator.java:125)
+	at com.netflix.discovery.InstanceInfoReplicator$2.run(InstanceInfoReplicator.java:105)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:16:29 WARN 
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                [c.n.discovery.InstanceInfoReplicator] - There was a problem with the instance info replicator
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$1.execute(EurekaHttpClientDecorator.java:59)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.DiscoveryClient.register(DiscoveryClient.java:828)
+	at com.netflix.discovery.InstanceInfoReplicator.run(InstanceInfoReplicator.java:125)
+	at com.netflix.discovery.InstanceInfoReplicator$2.run(InstanceInfoReplicator.java:105)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:16:39 WARN 
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                [c.n.d.s.t.d.RetryableEurekaHttpClient] - Request execution failed with message: I/O error on PUT request for "http://localhost:8761/eureka/apps/ORDER-SERVICE/order-service:b465cfa1-a6b3-4457-b562-bf220e63ecbc": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:16:39 ERROR
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                [c.netflix.discovery.DiscoveryClient] - DiscoveryClient_ORDER-SERVICE/order-service:b465cfa1-a6b3-4457-b562-bf220e63ecbc - was unable to send heartbeat!
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.DiscoveryClient.renew(DiscoveryClient.java:845)
+	at com.netflix.discovery.DiscoveryClient$HeartbeatThread.run(DiscoveryClient.java:1403)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:16:49 WARN 
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                [c.n.d.s.t.d.RetryableEurekaHttpClient] - Request execution failed with message: I/O error on PUT request for "http://localhost:8761/eureka/apps/ORDER-SERVICE/order-service:b465cfa1-a6b3-4457-b562-bf220e63ecbc": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:16:49 ERROR
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                [c.netflix.discovery.DiscoveryClient] - DiscoveryClient_ORDER-SERVICE/order-service:b465cfa1-a6b3-4457-b562-bf220e63ecbc - was unable to send heartbeat!
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.DiscoveryClient.renew(DiscoveryClient.java:845)
+	at com.netflix.discovery.DiscoveryClient$HeartbeatThread.run(DiscoveryClient.java:1403)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:16:59 WARN 
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-CacheRefreshExecutor-%d]
+                [c.n.d.s.t.d.RetryableEurekaHttpClient] - Request execution failed with message: I/O error on GET request for "http://localhost:8761/eureka/apps/": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:16:59 WARN 
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                [c.n.d.s.t.d.RetryableEurekaHttpClient] - Request execution failed with message: I/O error on PUT request for "http://localhost:8761/eureka/apps/ORDER-SERVICE/order-service:b465cfa1-a6b3-4457-b562-bf220e63ecbc": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:16:59 ERROR
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                [c.netflix.discovery.DiscoveryClient] - DiscoveryClient_ORDER-SERVICE/order-service:b465cfa1-a6b3-4457-b562-bf220e63ecbc - was unable to send heartbeat!
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.DiscoveryClient.renew(DiscoveryClient.java:845)
+	at com.netflix.discovery.DiscoveryClient$HeartbeatThread.run(DiscoveryClient.java:1403)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:16:59 WARN 
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                [c.n.d.s.t.d.RetryableEurekaHttpClient] - Request execution failed with message: I/O error on POST request for "http://localhost:8761/eureka/apps/ORDER-SERVICE": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:16:59 WARN 
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                [c.netflix.discovery.DiscoveryClient] - DiscoveryClient_ORDER-SERVICE/order-service:b465cfa1-a6b3-4457-b562-bf220e63ecbc - registration failed Cannot execute request on any known server
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$1.execute(EurekaHttpClientDecorator.java:59)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.DiscoveryClient.register(DiscoveryClient.java:828)
+	at com.netflix.discovery.InstanceInfoReplicator.run(InstanceInfoReplicator.java:125)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:16:59 WARN 
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                [c.n.discovery.InstanceInfoReplicator] - There was a problem with the instance info replicator
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$1.execute(EurekaHttpClientDecorator.java:59)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.DiscoveryClient.register(DiscoveryClient.java:828)
+	at com.netflix.discovery.InstanceInfoReplicator.run(InstanceInfoReplicator.java:125)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:17:09 WARN 
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                [c.n.d.s.t.d.RetryableEurekaHttpClient] - Request execution failed with message: I/O error on PUT request for "http://localhost:8761/eureka/apps/ORDER-SERVICE/order-service:b465cfa1-a6b3-4457-b562-bf220e63ecbc": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:17:09 ERROR
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                [c.netflix.discovery.DiscoveryClient] - DiscoveryClient_ORDER-SERVICE/order-service:b465cfa1-a6b3-4457-b562-bf220e63ecbc - was unable to send heartbeat!
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.DiscoveryClient.renew(DiscoveryClient.java:845)
+	at com.netflix.discovery.DiscoveryClient$HeartbeatThread.run(DiscoveryClient.java:1403)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:17:19 WARN 
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                [c.n.d.s.t.d.RetryableEurekaHttpClient] - Request execution failed with message: I/O error on PUT request for "http://localhost:8761/eureka/apps/ORDER-SERVICE/order-service:b465cfa1-a6b3-4457-b562-bf220e63ecbc": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:17:19 ERROR
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                [c.netflix.discovery.DiscoveryClient] - DiscoveryClient_ORDER-SERVICE/order-service:b465cfa1-a6b3-4457-b562-bf220e63ecbc - was unable to send heartbeat!
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.DiscoveryClient.renew(DiscoveryClient.java:845)
+	at com.netflix.discovery.DiscoveryClient$HeartbeatThread.run(DiscoveryClient.java:1403)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:17:29 WARN 
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-CacheRefreshExecutor-%d]
+                [c.n.d.s.t.d.RetryableEurekaHttpClient] - Request execution failed with message: I/O error on GET request for "http://localhost:8761/eureka/apps/": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:17:29 WARN 
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                [c.n.d.s.t.d.RetryableEurekaHttpClient] - Request execution failed with message: I/O error on POST request for "http://localhost:8761/eureka/apps/ORDER-SERVICE": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:17:29 WARN 
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                [c.netflix.discovery.DiscoveryClient] - DiscoveryClient_ORDER-SERVICE/order-service:b465cfa1-a6b3-4457-b562-bf220e63ecbc - registration failed Cannot execute request on any known server
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$1.execute(EurekaHttpClientDecorator.java:59)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.DiscoveryClient.register(DiscoveryClient.java:828)
+	at com.netflix.discovery.InstanceInfoReplicator.run(InstanceInfoReplicator.java:125)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:17:29 WARN 
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                [c.n.discovery.InstanceInfoReplicator] - There was a problem with the instance info replicator
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$1.execute(EurekaHttpClientDecorator.java:59)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.DiscoveryClient.register(DiscoveryClient.java:828)
+	at com.netflix.discovery.InstanceInfoReplicator.run(InstanceInfoReplicator.java:125)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:17:29 WARN 
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                [c.n.d.s.t.d.RetryableEurekaHttpClient] - Request execution failed with message: I/O error on PUT request for "http://localhost:8761/eureka/apps/ORDER-SERVICE/order-service:b465cfa1-a6b3-4457-b562-bf220e63ecbc": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:17:29 ERROR
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                [c.netflix.discovery.DiscoveryClient] - DiscoveryClient_ORDER-SERVICE/order-service:b465cfa1-a6b3-4457-b562-bf220e63ecbc - was unable to send heartbeat!
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.DiscoveryClient.renew(DiscoveryClient.java:845)
+	at com.netflix.discovery.DiscoveryClient$HeartbeatThread.run(DiscoveryClient.java:1403)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:17:39 WARN 
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                [c.n.d.s.t.d.RetryableEurekaHttpClient] - Request execution failed with message: I/O error on PUT request for "http://localhost:8761/eureka/apps/ORDER-SERVICE/order-service:b465cfa1-a6b3-4457-b562-bf220e63ecbc": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:17:39 ERROR
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                [c.netflix.discovery.DiscoveryClient] - DiscoveryClient_ORDER-SERVICE/order-service:b465cfa1-a6b3-4457-b562-bf220e63ecbc - was unable to send heartbeat!
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.DiscoveryClient.renew(DiscoveryClient.java:845)
+	at com.netflix.discovery.DiscoveryClient$HeartbeatThread.run(DiscoveryClient.java:1403)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:17:49 WARN 
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                [c.n.d.s.t.d.RetryableEurekaHttpClient] - Request execution failed with message: I/O error on PUT request for "http://localhost:8761/eureka/apps/ORDER-SERVICE/order-service:b465cfa1-a6b3-4457-b562-bf220e63ecbc": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:17:49 ERROR
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                [c.netflix.discovery.DiscoveryClient] - DiscoveryClient_ORDER-SERVICE/order-service:b465cfa1-a6b3-4457-b562-bf220e63ecbc - was unable to send heartbeat!
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.DiscoveryClient.renew(DiscoveryClient.java:845)
+	at com.netflix.discovery.DiscoveryClient$HeartbeatThread.run(DiscoveryClient.java:1403)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:17:59 WARN 
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-CacheRefreshExecutor-%d]
+                [c.n.d.s.t.d.RetryableEurekaHttpClient] - Request execution failed with message: I/O error on GET request for "http://localhost:8761/eureka/apps/": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:17:59 WARN 
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                [c.n.d.s.t.d.RetryableEurekaHttpClient] - Request execution failed with message: I/O error on POST request for "http://localhost:8761/eureka/apps/ORDER-SERVICE": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:17:59 WARN 
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                [c.netflix.discovery.DiscoveryClient] - DiscoveryClient_ORDER-SERVICE/order-service:b465cfa1-a6b3-4457-b562-bf220e63ecbc - registration failed Cannot execute request on any known server
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$1.execute(EurekaHttpClientDecorator.java:59)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.DiscoveryClient.register(DiscoveryClient.java:828)
+	at com.netflix.discovery.InstanceInfoReplicator.run(InstanceInfoReplicator.java:125)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:17:59 WARN 
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                [c.n.discovery.InstanceInfoReplicator] - There was a problem with the instance info replicator
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$1.execute(EurekaHttpClientDecorator.java:59)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.DiscoveryClient.register(DiscoveryClient.java:828)
+	at com.netflix.discovery.InstanceInfoReplicator.run(InstanceInfoReplicator.java:125)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:17:59 WARN 
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                [c.n.d.s.t.d.RetryableEurekaHttpClient] - Request execution failed with message: I/O error on PUT request for "http://localhost:8761/eureka/apps/ORDER-SERVICE/order-service:b465cfa1-a6b3-4457-b562-bf220e63ecbc": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:17:59 ERROR
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                [c.netflix.discovery.DiscoveryClient] - DiscoveryClient_ORDER-SERVICE/order-service:b465cfa1-a6b3-4457-b562-bf220e63ecbc - was unable to send heartbeat!
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.DiscoveryClient.renew(DiscoveryClient.java:845)
+	at com.netflix.discovery.DiscoveryClient$HeartbeatThread.run(DiscoveryClient.java:1403)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:18:09 WARN 
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                [c.n.d.s.t.d.RetryableEurekaHttpClient] - Request execution failed with message: I/O error on PUT request for "http://localhost:8761/eureka/apps/ORDER-SERVICE/order-service:b465cfa1-a6b3-4457-b562-bf220e63ecbc": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:18:09 ERROR
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                [c.netflix.discovery.DiscoveryClient] - DiscoveryClient_ORDER-SERVICE/order-service:b465cfa1-a6b3-4457-b562-bf220e63ecbc - was unable to send heartbeat!
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.DiscoveryClient.renew(DiscoveryClient.java:845)
+	at com.netflix.discovery.DiscoveryClient$HeartbeatThread.run(DiscoveryClient.java:1403)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:18:19 WARN 
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                [c.n.d.s.t.d.RetryableEurekaHttpClient] - Request execution failed with message: I/O error on PUT request for "http://localhost:8761/eureka/apps/ORDER-SERVICE/order-service:b465cfa1-a6b3-4457-b562-bf220e63ecbc": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:18:19 ERROR
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                [c.netflix.discovery.DiscoveryClient] - DiscoveryClient_ORDER-SERVICE/order-service:b465cfa1-a6b3-4457-b562-bf220e63ecbc - was unable to send heartbeat!
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.DiscoveryClient.renew(DiscoveryClient.java:845)
+	at com.netflix.discovery.DiscoveryClient$HeartbeatThread.run(DiscoveryClient.java:1403)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:18:29 WARN 
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-CacheRefreshExecutor-%d]
+                [c.n.d.s.t.d.RetryableEurekaHttpClient] - Request execution failed with message: I/O error on GET request for "http://localhost:8761/eureka/apps/": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:18:29 WARN 
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                [c.n.d.s.t.d.RetryableEurekaHttpClient] - Request execution failed with message: I/O error on POST request for "http://localhost:8761/eureka/apps/ORDER-SERVICE": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:18:29 WARN 
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                [c.netflix.discovery.DiscoveryClient] - DiscoveryClient_ORDER-SERVICE/order-service:b465cfa1-a6b3-4457-b562-bf220e63ecbc - registration failed Cannot execute request on any known server
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$1.execute(EurekaHttpClientDecorator.java:59)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.DiscoveryClient.register(DiscoveryClient.java:828)
+	at com.netflix.discovery.InstanceInfoReplicator.run(InstanceInfoReplicator.java:125)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:18:29 WARN 
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                [c.n.discovery.InstanceInfoReplicator] - There was a problem with the instance info replicator
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$1.execute(EurekaHttpClientDecorator.java:59)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.DiscoveryClient.register(DiscoveryClient.java:828)
+	at com.netflix.discovery.InstanceInfoReplicator.run(InstanceInfoReplicator.java:125)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:18:29 WARN 
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                [c.n.d.s.t.d.RetryableEurekaHttpClient] - Request execution failed with message: I/O error on PUT request for "http://localhost:8761/eureka/apps/ORDER-SERVICE/order-service:b465cfa1-a6b3-4457-b562-bf220e63ecbc": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:18:29 ERROR
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                [c.netflix.discovery.DiscoveryClient] - DiscoveryClient_ORDER-SERVICE/order-service:b465cfa1-a6b3-4457-b562-bf220e63ecbc - was unable to send heartbeat!
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.DiscoveryClient.renew(DiscoveryClient.java:845)
+	at com.netflix.discovery.DiscoveryClient$HeartbeatThread.run(DiscoveryClient.java:1403)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:18:39 WARN 
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                [c.n.d.s.t.d.RetryableEurekaHttpClient] - Request execution failed with message: I/O error on PUT request for "http://localhost:8761/eureka/apps/ORDER-SERVICE/order-service:b465cfa1-a6b3-4457-b562-bf220e63ecbc": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:18:39 ERROR
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                [c.netflix.discovery.DiscoveryClient] - DiscoveryClient_ORDER-SERVICE/order-service:b465cfa1-a6b3-4457-b562-bf220e63ecbc - was unable to send heartbeat!
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.DiscoveryClient.renew(DiscoveryClient.java:845)
+	at com.netflix.discovery.DiscoveryClient$HeartbeatThread.run(DiscoveryClient.java:1403)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:18:49 WARN 
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                [c.n.d.s.t.d.RetryableEurekaHttpClient] - Request execution failed with message: I/O error on PUT request for "http://localhost:8761/eureka/apps/ORDER-SERVICE/order-service:b465cfa1-a6b3-4457-b562-bf220e63ecbc": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:18:49 ERROR
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-HeartbeatExecutor-%d]
+                [c.netflix.discovery.DiscoveryClient] - DiscoveryClient_ORDER-SERVICE/order-service:b465cfa1-a6b3-4457-b562-bf220e63ecbc - was unable to send heartbeat!
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$3.execute(EurekaHttpClientDecorator.java:92)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.sendHeartBeat(EurekaHttpClientDecorator.java:89)
+	at com.netflix.discovery.DiscoveryClient.renew(DiscoveryClient.java:845)
+	at com.netflix.discovery.DiscoveryClient$HeartbeatThread.run(DiscoveryClient.java:1403)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:18:49 INFO 
+                [order-service]
+                [correlationId=]
+                [SpringApplicationShutdownHook]
+                [o.s.boot.tomcat.GracefulShutdown] - Commencing graceful shutdown. Waiting for active requests to complete
+2026-03-24 01:18:49 WARN 
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                [c.n.d.s.t.d.RetryableEurekaHttpClient] - Request execution failed with message: I/O error on POST request for "http://localhost:8761/eureka/apps/ORDER-SERVICE": Connect to http://localhost:8761 failed: Connection refused
+2026-03-24 01:18:49 WARN 
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                [c.netflix.discovery.DiscoveryClient] - DiscoveryClient_ORDER-SERVICE/order-service:b465cfa1-a6b3-4457-b562-bf220e63ecbc - registration failed Cannot execute request on any known server
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$1.execute(EurekaHttpClientDecorator.java:59)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.DiscoveryClient.register(DiscoveryClient.java:828)
+	at com.netflix.discovery.InstanceInfoReplicator.run(InstanceInfoReplicator.java:125)
+	at com.netflix.discovery.InstanceInfoReplicator$2.run(InstanceInfoReplicator.java:105)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-03-24 01:18:49 WARN 
+                [order-service]
+                [correlationId=]
+                [DiscoveryClient-InstanceInfoReplicator-%d]
+                [c.n.discovery.InstanceInfoReplicator] - There was a problem with the instance info replicator
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$1.execute(EurekaHttpClientDecorator.java:59)
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76)
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.register(EurekaHttpClientDecorator.java:56)
+	at com.netflix.discovery.DiscoveryClient.register(DiscoveryClient.java:828)
+	at com.netflix.discovery.InstanceInfoReplicator.run(InstanceInfoReplicator.java:125)
+	at com.netflix.discovery.InstanceInfoReplicator$2.run(InstanceInfoReplicator.java:105)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)

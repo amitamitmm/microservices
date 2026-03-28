@@ -6,6 +6,27 @@ server:
 spring:
   application:
     name: order-service
+  kafka:
+    # When running locally (outside Docker), use localhost:9092
+    # When running inside Docker, use kafka:29092
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:kafka:29092}
+
+    producer:
+      # These are fallback defaults — KafkaProducerConfig bean overrides them.
+      # Useful for Spring Boot auto-configuration health checks.
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      retries: 2147483647
+      properties:
+        enable.idempotence: true
+        max.in.flight.requests.per.connection: 5
+        linger.ms: 10
+        compression.type: lz4
+
+    # KafkaAdmin uses this to create topics defined as NewTopic beans
+    admin:
+      auto-create: true
 
   datasource:
     url: ${DATASOURCE_URL:jdbc:postgresql://localhost:5432/order_service}
@@ -108,6 +129,13 @@ management:
   health:
     circuitbreakers:
       enabled: true
+  tracing:
+    sampling:
+      probability: 1.0
+
+  zipkin:
+    tracing:
+      endpoint: http://zipkin:9411/api/v2/spans
 
 logging:
   level:
@@ -118,4 +146,11 @@ logging:
     org.hibernate.type: TRACE               # ✅ Debug SQL params
     com.aptota: INFO
   pattern:
-    console: "%d{yyyy-MM-dd HH:mm:ss} %-5level [${spring.application.name}] [correlationId=%X{correlationId}] [%thread] [%logger{36}] - %msg%n"
+    console: "%d{yyyy-MM-dd HH:mm:ss} %-5level [${spring.application.name}] [traceId=%X{traceId} spanId=%X{spanId}] [%thread] [%logger{36}] - %msg%n"
+
+# ── Custom topic config ───────────────────────────────────────────────────────
+kafka:
+  topic:
+    order-events:
+      partitions: 3
+      replicas: 1     # 1 for local/dev; set to 3 in production

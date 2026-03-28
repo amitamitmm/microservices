@@ -11,6 +11,8 @@ import com.aptota.orderservice.entity.OrderItem;
 import com.aptota.orderservice.enums.OrderStatus;
 import com.aptota.orderservice.exception.InsufficientStockException;
 import com.aptota.orderservice.exception.OrderNotFoundException;
+import com.aptota.orderservice.kafka.event.OrderCreatedEvent;          // ← NEW
+import com.aptota.orderservice.kafka.producer.OrderEventPublisher;     // ← NEW
 import com.aptota.orderservice.repository.OrderRepository;
 import com.aptota.orderservice.service.OrderService;
 import lombok.RequiredArgsConstructor;
@@ -19,10 +21,12 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Random;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
@@ -31,36 +35,30 @@ import java.util.stream.Collectors;
 @Transactional
 public class OrderServiceImpl implements OrderService {
 
-    private final OrderRepository orderRepository;
+    private final OrderRepository      orderRepository;
     private final ProductServiceClient productServiceClient;
-    private final UserServiceClient userServiceClient;
+    private final UserServiceClient    userServiceClient;
+    private final OrderEventPublisher  orderEventPublisher;   // ← NEW (injected by @RequiredArgsConstructor)
 
     @Override
     public OrderResponse createOrder(OrderRequest request) {
         log.info("Creating order | userId: {}", request.getUserId());
 
-        // Validate user exists
-        UserResponse user = userServiceClient
-                .getUserById(request.getUserId());
+        // ── 1. Validate user ──────────────────────────────────────────────────
+        UserResponse user = userServiceClient.getUserById(request.getUserId());
         if (user == null) {
-            throw new RuntimeException(
-                    "User not found with id: " + request.getUserId());
+            throw new RuntimeException("User not found with id: " + request.getUserId());
         }
-        log.info("User validated | userId: {} | username: {}",
-                request.getUserId(), user.getUsername());
+        log.info("User validated | userId: {} | username: {}", request.getUserId(), user.getUsername());
 
-        // Build order items and calculate total
-        List<OrderItem> orderItems = buildOrderItems(
-                request.getOrderItems());
-
-        BigDecimal totalAmount = orderItems.stream()
+        // ── 2. Build order items & total ──────────────────────────────────────
+        List<OrderItem> orderItems   = buildOrderItems(request.getOrderItems());
+        BigDecimal      totalAmount  = orderItems.stream()
                 .map(OrderItem::getTotalPrice)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
+        log.info("Order items built | count: {} | totalAmount: {}", orderItems.size(), totalAmount);
 
-        log.info("Order items built | count: {} | totalAmount: {}",
-                orderItems.size(), totalAmount);
-
-        // Create order
+        // ── 3. Persist order ──────────────────────────────────────────────────
         Order order = Order.builder()
                 .orderNumber(generateOrderNumber())
                 .userId(request.getUserId())
@@ -72,33 +70,74 @@ public class OrderServiceImpl implements OrderService {
                 .orderItems(orderItems)
                 .build();
 
-        // Link items to order
         orderItems.forEach(item -> item.setOrder(order));
 
         Order savedOrder = orderRepository.save(order);
-        log.info("Order saved | orderId: {} | orderNumber: {}",
-                savedOrder.getId(), savedOrder.getOrderNumber());
+        log.info("Order saved | orderId: {} | orderNumber: {}", savedOrder.getId(), savedOrder.getOrderNumber());
 
-        // ✅ Single batch API call instead of forEach loop
-        List<StockUpdateRequest> stockUpdates = request
-                .getOrderItems()
-                .stream()
+        // ── 4. Reduce stock ───────────────────────────────────────────────────
+        List<StockUpdateRequest> stockUpdates = request.getOrderItems().stream()
                 .map(item -> StockUpdateRequest.builder()
                         .productId(item.getProductId())
                         .quantity(item.getQuantity())
                         .build())
                 .toList();
-
-        log.info("Reducing stock in batch | products count: {}",
-                stockUpdates.size());
-
+        log.info("Reducing stock in batch | products count: {}", stockUpdates.size());
         productServiceClient.reduceStockBatch(stockUpdates);
 
-        log.info("Order created successfully | orderId: {} | orderNumber: {}",
-                savedOrder.getId(), savedOrder.getOrderNumber());
+        // ── 5. Publish OrderCreatedEvent to Kafka ─────────────────────────────
+        // Done AFTER save + stock reduction so we never emit an event for a
+        // failed order. On a crash here the event is missed — acceptable for
+        // at-least-once; use Transactional Outbox for zero-miss guarantee.
+        publishOrderCreatedEvent(savedOrder, user);
 
+        log.info("Order created successfully | orderId: {} | orderNumber: {}", savedOrder.getId(), savedOrder.getOrderNumber());
         return mapToResponse(savedOrder, user);
     }
+
+    // ─── Kafka event helper ───────────────────────────────────────────────────
+
+    /**
+     * Builds an {@link OrderCreatedEvent} from the persisted order and
+     * hands it off to the publisher.  Kept private — callers only see
+     * {@code createOrder}; the Kafka concern is fully encapsulated here.
+     */
+    private void publishOrderCreatedEvent(Order order, UserResponse user) {
+        try {
+            List<OrderCreatedEvent.Item> eventItems = order.getOrderItems().stream()
+                    .map(item -> new OrderCreatedEvent.Item(
+                            item.getProductId().toString(),
+                            item.getProductName(),
+                            item.getQuantity(),
+                            item.getUnitPrice()))
+                    .toList();
+
+            OrderCreatedEvent event = new OrderCreatedEvent(
+                    UUID.randomUUID().toString(),               // eventId  — unique per publish attempt
+                    order.getId().toString(),                   // orderId
+                    order.getUserId().toString(),               // customerId
+                    eventItems,
+                    order.getTotalAmount(),
+                    "INR",                                      // currency — externalise to config/request if needed
+                    order.getStatus().name(),                   // status   → "PENDING"
+                    Instant.now().toEpochMilli()                // occurredAt
+            );
+
+            orderEventPublisher.publishOrderCreated(event);
+
+            log.info("OrderCreatedEvent published | orderId: {} | eventId: {}",
+                    order.getId(), event.eventId());
+
+        } catch (Exception ex) {
+            // ⚠️  Do NOT let a Kafka failure roll back the DB transaction.
+            // The order is already saved and stock already reduced.
+            // Log + alert so ops can replay from the DLT or outbox.
+            log.error("Failed to publish OrderCreatedEvent | orderId: {} | reason: {}",
+                    order.getId(), ex.getMessage(), ex);
+        }
+    }
+
+    // ─── All existing methods below — unchanged ───────────────────────────────
 
     @Override
     @Transactional(readOnly = true)
@@ -124,10 +163,8 @@ public class OrderServiceImpl implements OrderService {
     @Transactional(readOnly = true)
     public List<OrderResponse> getAllOrders() {
         log.info("Fetching all orders");
-        return orderRepository.findAll()
-                .stream()
-                .map(order -> mapToResponse(order,
-                        userServiceClient.getUserById(order.getUserId())))
+        return orderRepository.findAll().stream()
+                .map(order -> mapToResponse(order, userServiceClient.getUserById(order.getUserId())))
                 .collect(Collectors.toList());
     }
 
@@ -136,8 +173,7 @@ public class OrderServiceImpl implements OrderService {
     public List<OrderResponse> getOrdersByUserId(Long userId) {
         log.info("Fetching orders for user id: {}", userId);
         UserResponse user = userServiceClient.getUserById(userId);
-        return orderRepository.findRecentOrdersByUser(userId)
-                .stream()
+        return orderRepository.findRecentOrdersByUser(userId).stream()
                 .map(order -> mapToResponse(order, user))
                 .collect(Collectors.toList());
     }
@@ -146,10 +182,8 @@ public class OrderServiceImpl implements OrderService {
     @Transactional(readOnly = true)
     public List<OrderResponse> getOrdersByStatus(OrderStatus status) {
         log.info("Fetching orders with status: {}", status);
-        return orderRepository.findByStatus(status)
-                .stream()
-                .map(order -> mapToResponse(order,
-                        userServiceClient.getUserById(order.getUserId())))
+        return orderRepository.findByStatus(status).stream()
+                .map(order -> mapToResponse(order, userServiceClient.getUserById(order.getUserId())))
                 .collect(Collectors.toList());
     }
 
@@ -158,21 +192,17 @@ public class OrderServiceImpl implements OrderService {
     public List<OrderResponse> getOrdersByUserIdAndStatus(Long userId, OrderStatus status) {
         log.info("Fetching orders for user id: {} with status: {}", userId, status);
         UserResponse user = userServiceClient.getUserById(userId);
-        return orderRepository.findByUserIdAndStatus(userId, status)
-                .stream()
+        return orderRepository.findByUserIdAndStatus(userId, status).stream()
                 .map(order -> mapToResponse(order, user))
                 .collect(Collectors.toList());
     }
 
     @Override
     @Transactional(readOnly = true)
-    public List<OrderResponse> getOrdersBetweenDates(LocalDateTime startDate,
-                                                      LocalDateTime endDate) {
+    public List<OrderResponse> getOrdersBetweenDates(LocalDateTime startDate, LocalDateTime endDate) {
         log.info("Fetching orders between {} and {}", startDate, endDate);
-        return orderRepository.findOrdersBetweenDates(startDate, endDate)
-                .stream()
-                .map(order -> mapToResponse(order,
-                        userServiceClient.getUserById(order.getUserId())))
+        return orderRepository.findOrdersBetweenDates(startDate, endDate).stream()
+                .map(order -> mapToResponse(order, userServiceClient.getUserById(order.getUserId())))
                 .collect(Collectors.toList());
     }
 
@@ -181,15 +211,13 @@ public class OrderServiceImpl implements OrderService {
         log.info("Updating order status to {} for order id: {}", status, id);
         Order order = findOrderById(id);
 
-        if (order.getStatus() == OrderStatus.CANCELLED
-                || order.getStatus() == OrderStatus.DELIVERED) {
-            throw new RuntimeException("Cannot update status of a "
-                    + order.getStatus() + " order");
+        if (order.getStatus() == OrderStatus.CANCELLED || order.getStatus() == OrderStatus.DELIVERED) {
+            throw new RuntimeException("Cannot update status of a " + order.getStatus() + " order");
         }
 
         order.setStatus(status);
         Order updatedOrder = orderRepository.save(order);
-        UserResponse user = userServiceClient.getUserById(order.getUserId());
+        UserResponse user  = userServiceClient.getUserById(order.getUserId());
 
         log.info("Order status updated to {} for order id: {}", status, id);
         return mapToResponse(updatedOrder, user);
@@ -200,10 +228,8 @@ public class OrderServiceImpl implements OrderService {
         log.info("Cancelling order with id: {}", id);
         Order order = findOrderById(id);
 
-        if (order.getStatus() == OrderStatus.SHIPPED
-                || order.getStatus() == OrderStatus.DELIVERED) {
-            throw new RuntimeException("Cannot cancel order that is already "
-                    + order.getStatus());
+        if (order.getStatus() == OrderStatus.SHIPPED || order.getStatus() == OrderStatus.DELIVERED) {
+            throw new RuntimeException("Cannot cancel order that is already " + order.getStatus());
         }
 
         order.setStatus(OrderStatus.CANCELLED);
@@ -215,18 +241,16 @@ public class OrderServiceImpl implements OrderService {
 
     private List<OrderItem> buildOrderItems(List<OrderItemRequest> itemRequests) {
         return itemRequests.stream().map(itemRequest -> {
-            ProductResponse product = productServiceClient
-                    .getProductById(itemRequest.getProductId());
+            ProductResponse product = productServiceClient.getProductById(itemRequest.getProductId());
 
             if (product == null) {
-                throw new RuntimeException("Product not found with id: "
-                        + itemRequest.getProductId());
+                throw new RuntimeException("Product not found with id: " + itemRequest.getProductId());
             }
             if (!product.isInStock() || product.getQuantity() < itemRequest.getQuantity()) {
                 throw new InsufficientStockException(
                         "Insufficient stock for product: " + product.getName()
-                        + ". Available: " + product.getQuantity()
-                        + ", Requested: " + itemRequest.getQuantity());
+                                + ". Available: " + product.getQuantity()
+                                + ", Requested: " + itemRequest.getQuantity());
             }
 
             BigDecimal totalPrice = product.getPrice()
@@ -244,8 +268,7 @@ public class OrderServiceImpl implements OrderService {
     }
 
     private String generateOrderNumber() {
-        String timestamp = LocalDateTime.now()
-                .format(DateTimeFormatter.ofPattern("yyyyMMddHHmmss"));
+        String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMddHHmmss"));
         int random = new Random().nextInt(9000) + 1000;
         return "ORD-" + timestamp + "-" + random;
     }
